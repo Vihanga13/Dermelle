@@ -38,9 +38,9 @@ export default function ClinicPage() {
           <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6">
               <SectionHeader
-                eyebrow="OUR CLINIC · MADISON AVENUE"
+                eyebrow="OUR CLINIC · THALAWATHUGODA"
                 title="An Architectural Sanctuary for Cellular Longevity"
-                subtitle="Designed in collaboration with European clinical architects, our Madison Avenue flagship pairs hospital-grade sterility with quiet residential warmth."
+                subtitle="Designed in collaboration with clinical architects, our Thalawathugoda flagship pairs hospital-grade sterility with quiet residential warmth."
               />
               <div className="mt-8 flex flex-wrap gap-4">
                 <button
@@ -59,7 +59,7 @@ export default function ClinicPage() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[165px] rounded-b-2xl">
                   <Image
                     src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85"
-                    alt="DERMELLE Madison Avenue clinical sanctuary interior"
+                    alt="DERMELLE Thalawathugoda clinical sanctuary interior"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -104,9 +104,9 @@ export default function ClinicPage() {
                   Flagship Address
                 </p>
                 <p className="mt-1 text-sm text-charcoal">
-                  742 Madison Avenue, Suite 4B
+                  No. 688, Pannipitiya Road
                   <br />
-                  New York, NY 10065
+                  Thalawathugoda 10116, Sri Lanka
                 </p>
               </div>
             </div>
@@ -119,7 +119,7 @@ export default function ClinicPage() {
                 <p className="mt-1 text-sm text-charcoal">
                   Monday – Saturday
                   <br />
-                  09:00 – 19:00 EST
+                  09:00 – 19:00
                 </p>
               </div>
             </div>

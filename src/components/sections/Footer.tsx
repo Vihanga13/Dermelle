@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { InstagramIcon, FacebookIcon } from "@/components/ui/SocialIcons";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -40,9 +41,45 @@ export function Footer() {
               dermatology, cellular rejuvenation, and regenerative trichology.
             </p>
             <div className="mt-6 space-y-1 text-xs text-taupe-light">
-              <p>742 Madison Avenue, Suite 4B, New York, NY 10065</p>
-              <p>Mon – Sat · 09:00 – 19:00 EST</p>
-              <p>concierge@dermelleclinic.com · +1 (212) 555-0194</p>
+              <p>No. 688, Pannipitiya Road, Thalawathugoda 10116, Sri Lanka</p>
+              <p>Mon – Sat · 09:00 – 19:00</p>
+              <p>
+                <a
+                  href="mailto:dermellesl@gmail.com"
+                  className="transition-colors duration-300 hover:text-cream"
+                >
+                  dermellesl@gmail.com
+                </a>
+                {" · "}
+                <a
+                  href="tel:+94764490954"
+                  className="transition-colors duration-300 hover:text-cream"
+                >
+                  +94 76 449 0954
+                </a>
+              </p>
+            </div>
+            <div className="mt-5 flex items-center gap-4">
+              <a
+                href="https://www.instagram.com/dermellesl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DERMELLE on Instagram"
+                className="inline-flex items-center gap-1.5 text-xs text-taupe-light transition-colors duration-300 hover:text-cream"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://www.facebook.com/dermellesl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DERMELLE on Facebook"
+                className="inline-flex items-center gap-1.5 text-xs text-taupe-light transition-colors duration-300 hover:text-cream"
+              >
+                <FacebookIcon className="h-4 w-4" />
+                <span>Facebook</span>
+              </a>
             </div>
           </div>
 

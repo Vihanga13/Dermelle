@@ -263,7 +263,7 @@ export function CartDrawer() {
                       required
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      placeholder="742 Madison Ave, New York, NY 10065"
+                      placeholder="No. 688, Pannipitiya Road, Thalawathugoda 10116"
                       className="w-full border border-border-warm bg-cream px-4 py-3 text-sm text-charcoal focus:border-taupe focus:outline-none"
                     />
                   </div>

@@ -203,7 +203,7 @@ export function BookingModal() {
                                 {t.title}
                               </span>
                               <span className="text-xs font-medium text-charcoal">
-                                ${t.price}
+                                {t.priceLabel}
                               </span>
                             </div>
                             <p className="mt-1 text-xs text-muted-ink">
@@ -327,7 +327,7 @@ export function BookingModal() {
                     >
                       <div className="bg-cream border border-border-warm p-4 text-xs space-y-1">
                         <p className="font-medium text-charcoal">
-                          {selectedTreatment.title} (${selectedTreatment.price})
+                          {selectedTreatment.title} ({selectedTreatment.priceLabel})
                         </p>
                         <p className="text-muted-ink">
                           {selectedSpecialist} · {selectedDate} at {selectedTime}
