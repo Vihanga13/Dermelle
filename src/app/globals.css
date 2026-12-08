@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #faf8f5;
+  --color-beige: #eee9e1;
+  --color-white: #ffffff;
+  --color-sand: #ddd0bf;
+  --color-border-warm: #d4cec4;
+  --color-charcoal: #272521;
+  --color-muted-ink: #5c5852;
+  --color-deep-brown: #292822;
+  --color-espresso: #302d29;
+  --color-taupe: #a58c70;
+  --color-taupe-dark: #9b8369;
+  --color-taupe-light: #b2a493;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-beige: var(--color-beige);
+  --color-white: var(--color-white);
+  --color-sand: var(--color-sand);
+  --color-border-warm: var(--color-border-warm);
+  --color-charcoal: var(--color-charcoal);
+  --color-muted-ink: var(--color-muted-ink);
+  --color-deep-brown: var(--color-deep-brown);
+  --color-espresso: var(--color-espresso);
+  --color-taupe: var(--color-taupe);
+  --color-taupe-dark: var(--color-taupe-dark);
+  --color-taupe-light: var(--color-taupe-light);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-sand);
+  color: var(--color-charcoal);
+}
