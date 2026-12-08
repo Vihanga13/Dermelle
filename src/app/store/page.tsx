@@ -1,6 +1,6 @@
-import { Header } from "@/components/sections/Header";
-import { OnlineStore } from "@/components/sections/OnlineStore";
-import { Footer } from "@/components/sections/Footer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { OnlineStore } from "@/components/pages/store/OnlineStoreSection";
 
 export default function StorePage() {
   return (

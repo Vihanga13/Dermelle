@@ -1,9 +1,9 @@
-import { Header } from "@/components/sections/Header";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { TreatmentMenu } from "@/components/sections/TreatmentMenu";
-import { PhilosophyAndSpecialists } from "@/components/sections/PhilosophyAndSpecialists";
-import { OnlineStore } from "@/components/sections/OnlineStore";
-import { Footer } from "@/components/sections/Footer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { HeroSection } from "@/components/pages/home/HeroSection";
+import { TreatmentMenu } from "@/components/pages/treatments/TreatmentMenu";
+import { PhilosophyAndSpecialists } from "@/components/pages/approach/PhilosophyAndSpecialists";
+import { OnlineStore } from "@/components/pages/store/OnlineStoreSection";
 
 export default function Home() {
   return (

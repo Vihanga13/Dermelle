@@ -1,6 +1,6 @@
-import { Header } from "@/components/sections/Header";
-import { PhilosophyAndSpecialists } from "@/components/sections/PhilosophyAndSpecialists";
-import { Footer } from "@/components/sections/Footer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { PhilosophyAndSpecialists } from "@/components/pages/approach/PhilosophyAndSpecialists";
 
 export default function ApproachPage() {
   return (

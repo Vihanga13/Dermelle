@@ -1,6 +1,6 @@
-import { Header } from "@/components/sections/Header";
-import { TreatmentMenu } from "@/components/sections/TreatmentMenu";
-import { Footer } from "@/components/sections/Footer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { TreatmentMenu } from "@/components/pages/treatments/TreatmentMenu";
 
 export default function TreatmentsPage() {
   return (
