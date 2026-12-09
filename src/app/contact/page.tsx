@@ -9,7 +9,7 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col bg-cream">
       <Header />
       <main className="flex-1 py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14">
+        <div className="mx-auto max-w-[1520px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14">
           <ConciergeInfoSection />
           <InquiryFormSection />
         </div>

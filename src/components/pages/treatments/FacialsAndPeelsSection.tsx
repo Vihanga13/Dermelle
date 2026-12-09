@@ -20,7 +20,7 @@ export function FacialsAndPeelsSection() {
 
   return (
     <section className="bg-sand/35 py-20 lg:py-28 border-t border-border-warm">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-[1520px] px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left: Section Header + Numbered Dossier Rows */}
           <div className="lg:col-span-7">

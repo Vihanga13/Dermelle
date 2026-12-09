@@ -75,7 +75,7 @@ export function OnlineStore() {
         className="pointer-events-none absolute -left-40 top-20 h-[32rem] w-[32rem] rounded-full bg-sand/40 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1520px] px-6 lg:px-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}

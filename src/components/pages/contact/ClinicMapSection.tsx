@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export function ClinicMapSection() {
   return (
-    <section className="mx-auto max-w-7xl px-6 lg:px-10 mt-16 lg:mt-20">
+    <section className="mx-auto max-w-[1520px] px-6 lg:px-10 mt-16 lg:mt-20">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-taupe-dark">

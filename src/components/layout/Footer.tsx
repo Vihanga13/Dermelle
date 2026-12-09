@@ -19,7 +19,7 @@ export function Footer() {
 
   return (
     <footer className="bg-deep-brown text-cream pt-20 pb-12">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-[1520px] px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-espresso">
           {/* Brand & Address */}
           <div className="lg:col-span-5">

@@ -51,7 +51,7 @@ export function HairReductionAndInjectablesSection() {
         03
       </span>
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1520px] px-6 lg:px-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}

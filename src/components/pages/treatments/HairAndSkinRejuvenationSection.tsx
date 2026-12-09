@@ -136,7 +136,7 @@ export function HairAndSkinRejuvenationSection() {
         />
 
         {/* Header */}
-        <div className="relative mx-auto w-full max-w-7xl px-6 lg:px-10">
+        <div className="relative mx-auto w-full max-w-[1520px] px-6 lg:px-10">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-10">
             <div className="max-w-2xl">
               <p className="mb-4 flex items-center gap-3 text-sm tracking-wide text-sand">
@@ -291,7 +291,7 @@ export function HairAndSkinRejuvenationSection() {
         </motion.div>
 
         {/* Progress line */}
-        <div className="relative mx-auto mt-10 w-full max-w-7xl px-6 lg:mt-14 lg:px-10">
+        <div className="relative mx-auto mt-10 w-full max-w-[1520px] px-6 lg:mt-14 lg:px-10">
           <div className="flex items-center gap-4">
             <span className="text-xs tracking-wide text-sand/70">
               Keep scrolling

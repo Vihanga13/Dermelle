@@ -1,44 +1,77 @@
 import React from "react";
+import { Microscope, Sparkles, ShieldCheck } from "lucide-react";
 
 const sanctuaryFeatures = [
   {
-    title: "3D Multispectral Diagnostic Suite",
+    tag: "Diagnostic Precision",
+    icon: Microscope,
+    title: "3D Skin & Follicular Assessment",
     description:
-      "Every consultation begins with sub-dermal UV, vascular, and follicular imaging to map cellular health with objective precision.",
+      "Every consultation begins with thorough dermatological and scalp evaluation so your protocol is calibrated to your exact barrier and hair health.",
   },
   {
-    title: "Private Acoustic Treatment Suites",
+    tag: "Restorative Suites",
+    icon: Sparkles,
+    title: "Private Treatment Suites",
     description:
-      "Sound-insulated suites designed with warm travertine, diffused daylight, and medical-grade HEPA air filtration.",
+      "Quiet, light-diffused treatment rooms designed for HydraFacial, Carbon Laser, PRP, GFC, and injectable sessions in complete privacy.",
   },
   {
-    title: "Discreet Concierge Arrival",
+    tag: "Concierge Care",
+    icon: ShieldCheck,
+    title: "Discreet Scheduling & Aftercare",
     description:
-      "Private elevator access and staggered scheduling ensure complete confidentiality from arrival through post-care.",
+      "Unhurried appointments with dedicated post-procedure guidance so your skin and hair recover comfortably and predictably.",
   },
 ];
 
 export function SanctuaryFeaturesSection() {
   return (
-    <section className="bg-beige py-20 lg:py-24 border-t border-b border-border-warm">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {sanctuaryFeatures.map((item, idx) => (
-            <div
-              key={item.title}
-              className="bg-cream border border-border-warm rounded-3xl p-8"
-            >
-              <span className="font-serif text-2xl text-taupe-dark">
-                0{idx + 1}
-              </span>
-              <h2 className="mt-3 font-serif text-2xl text-charcoal">
-                {item.title}
-              </h2>
-              <p className="mt-3 text-sm text-muted-ink leading-[1.65]">
-                {item.description}
-              </p>
-            </div>
-          ))}
+    <section className="bg-deep-brown text-cream py-20 lg:py-28">
+      <div className="mx-auto max-w-[1520px] px-6 lg:px-10">
+        <div className="max-w-2xl mb-12 lg:mb-14">
+          <p className="mb-3 flex items-center gap-3 text-sm tracking-wide text-sand">
+            <span className="h-px w-10 bg-taupe" />
+            The Sanctuary Experience
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-light leading-[1.1] tracking-[-0.02em] text-beige">
+            Designed for calm,{" "}
+            <span className="italic text-sand">calibrated for clinical results.</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          {sanctuaryFeatures.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="bg-espresso border border-taupe/25 rounded-2xl p-8 flex flex-col justify-between transition-colors duration-300 hover:border-taupe/55"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-taupe/30 bg-deep-brown text-sand">
+                      <Icon className="h-5 w-5" strokeWidth={1.25} />
+                    </span>
+                    <span className="font-serif text-2xl italic text-taupe-light">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-normal text-beige">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-taupe-light leading-[1.7]">
+                    {item.description}
+                  </p>
+                </div>
+                <div className="mt-8 pt-4 border-t border-taupe/20">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-sand">
+                    {item.tag}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
