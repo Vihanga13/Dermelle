@@ -31,8 +31,8 @@ export function ClinicHeroSection() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="bg-beige p-5 border border-border-warm rounded-t-[180px] rounded-b-3xl">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[165px] rounded-b-2xl">
+          <div className="bg-beige p-5 border border-border-warm rounded-2xl">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
               <Image
                 src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85"
                 alt="DERMELLE Thalawathugoda clinical sanctuary interior"

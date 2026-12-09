@@ -27,7 +27,7 @@ export function ClinicalPhilosophySection() {
           const num = `0${index + 1}`;
           return (
             <StaggerItem key={pillar.id}>
-              <div className="group bg-cream border border-border-warm rounded-t-[140px] rounded-b-3xl p-8 sm:p-10 pt-12 h-full flex flex-col justify-between transition-all duration-300 hover:border-taupe hover:-translate-y-1">
+              <div className="group bg-cream border border-border-warm rounded-2xl p-8 sm:p-10 h-full flex flex-col justify-between transition-all duration-300 hover:border-taupe hover:-translate-y-1">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-beige border border-border-warm text-taupe-dark">

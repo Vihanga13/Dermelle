@@ -24,8 +24,8 @@ export function SpecialistsSection() {
       <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {specialists.map((specialist) => (
           <StaggerItem key={specialist.id}>
-            <article className="bg-cream border border-border-warm rounded-t-[180px] rounded-b-3xl overflow-hidden h-full flex flex-col p-4 pb-7 transition-colors duration-300 hover:border-taupe">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[165px] bg-sand/30">
+            <article className="bg-cream border border-border-warm rounded-2xl overflow-hidden h-full flex flex-col p-4 pb-7 transition-colors duration-300 hover:border-taupe">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-sand/30">
                 <Image
                   src={specialist.image}
                   alt={specialist.name}

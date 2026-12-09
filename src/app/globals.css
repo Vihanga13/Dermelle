@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --color-cream: #faf8f5;
-  --color-beige: #eee9e1;
+  /* Official DERMELLE Brand Style Guidelines (Section 3.1 Primary Colours) */
+  --color-beige: #f6e8d9;
   --color-white: #ffffff;
-  --color-sand: #ddd0bf;
-  --color-border-warm: #d4cec4;
-  --color-charcoal: #272521;
-  --color-muted-ink: #5c5852;
-  --color-deep-brown: #292822;
-  --color-espresso: #302d29;
+  --color-charcoal: #000000;
+  --color-deep-brown: #000000;
+
+  /* Supporting Tints Derived from Primary Trio (#f6e8d9, #000000, #ffffff) */
+  --color-cream: #fbf6f0;
+  --color-sand: #ead8c4;
+  --color-border-warm: #dfd0be;
+  --color-muted-ink: #4a4540;
+  --color-espresso: #141414;
   --color-taupe: #a58c70;
-  --color-taupe-dark: #9b8369;
-  --color-taupe-light: #b2a493;
+  --color-taupe-dark: #7d6750;
+  --color-taupe-light: #d6c5b3;
 }
 
 @theme inline {

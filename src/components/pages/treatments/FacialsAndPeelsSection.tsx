@@ -105,9 +105,9 @@ export function FacialsAndPeelsSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: LUXURY_EASE }}
-              className="bg-cream border border-taupe/35 rounded-t-[190px] rounded-b-3xl p-6 sm:p-8 shadow-sm"
+              className="bg-cream border border-taupe/35 rounded-2xl p-6 sm:p-8 shadow-sm"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[170px] rounded-b-xl bg-beige mb-6">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-beige mb-6">
                 <Image
                   src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=85"
                   alt={skinSpotlight.title}

@@ -56,10 +56,10 @@ export function HairAndSkinRejuvenationSection() {
           {hairTreatments.map((t, idx) => (
             <div
               key={t.id}
-              className="w-[82vw] sm:w-[420px] lg:w-[460px] shrink-0 bg-espresso border border-taupe/30 rounded-t-[180px] rounded-b-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-taupe/60"
+              className="w-[82vw] sm:w-[420px] lg:w-[460px] shrink-0 bg-espresso border border-taupe/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-taupe/60"
             >
               <div>
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[160px] rounded-b-xl bg-deep-brown mb-6">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-deep-brown mb-6">
                   <Image
                     src={hairImages[idx % hairImages.length]}
                     alt={t.title}
