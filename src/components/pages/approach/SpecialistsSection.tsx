@@ -100,12 +100,12 @@ export function SpecialistsSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-deep-brown via-deep-brown/40 to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-deep-brown via-deep-brown/80 to-deep-brown/35"
                       />
 
                       <span
                         aria-hidden="true"
-                        className="absolute left-1/2 top-7 -translate-x-1/2 font-serif text-4xl font-light italic text-cream/90"
+                        className="absolute left-1/2 top-7 -translate-x-1/2 rounded-full bg-deep-brown/60 px-3.5 py-0.5 font-serif text-3xl font-light italic text-cream backdrop-blur-sm"
                       >
                         {pad(i + 1)}
                       </span>
@@ -168,15 +168,15 @@ export function SpecialistsSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-deep-brown/70 via-transparent to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-deep-brown/85 via-deep-brown/25 to-deep-brown/25"
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute left-1/2 top-5 -translate-x-1/2 font-serif text-3xl font-light italic text-cream/90"
+                        className="absolute left-1/2 top-5 -translate-x-1/2 rounded-full bg-deep-brown/60 px-3 py-0.5 font-serif text-2xl font-light italic text-cream backdrop-blur-sm"
                       >
                         {pad(i + 1)}
                       </span>
-                      <span className="absolute bottom-4 left-1/2 max-w-[85%] -translate-x-1/2 truncate rounded-full border border-cream/25 bg-deep-brown/45 px-4 py-1.5 text-xs tracking-wide text-cream backdrop-blur-md">
+                      <span className="absolute bottom-4 left-1/2 max-w-[85%] -translate-x-1/2 truncate rounded-full border border-cream/25 bg-deep-brown/75 px-4 py-1.5 text-xs tracking-wide text-cream backdrop-blur-md">
                         {s.specialty}
                       </span>
                     </div>

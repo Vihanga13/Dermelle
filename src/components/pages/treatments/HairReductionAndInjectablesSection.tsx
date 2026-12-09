@@ -28,7 +28,7 @@ const images = [
 
 /** Same leaf shape as the hair and skin section */
 const LEAF =
-  "rounded-tl-[170px] rounded-br-[170px] rounded-tr-2xl rounded-bl-2xl";
+  "rounded-tl-[170px] rounded-br-2xl rounded-tr-2xl rounded-bl-2xl";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -180,13 +180,13 @@ export function HairReductionAndInjectablesSection() {
                   />
 
                   {/* Caption for the active treatment */}
-                  <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-full border border-cream/30 bg-cream/85 px-6 py-3 backdrop-blur-md">
+                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-full border border-cream/40 bg-cream/95 px-5 py-3 backdrop-blur-md shadow-sm">
                     <motion.span
                       key={`title-${active}`}
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, ease: LUXURY_EASE }}
-                      className="font-serif text-lg text-charcoal"
+                      className="font-serif text-base sm:text-lg text-charcoal truncate"
                     >
                       {laserTreatments[active]?.title}
                     </motion.span>
@@ -195,7 +195,7 @@ export function HairReductionAndInjectablesSection() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.5, delay: 0.1 }}
-                      className="text-sm text-taupe-dark"
+                      className="text-xs sm:text-sm text-taupe-dark shrink-0"
                     >
                       {laserTreatments[active]?.priceLabel}
                     </motion.span>

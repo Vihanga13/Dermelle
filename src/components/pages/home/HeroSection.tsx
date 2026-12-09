@@ -110,7 +110,7 @@ function Wing({ side, src, alt, caption, load, fold, flap, priority }: WingProps
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-deep-brown/70 via-transparent to-transparent"
         />
-        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-cream/25 bg-deep-brown/40 px-4 py-1.5 text-xs tracking-wide text-cream backdrop-blur-md">
+        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-cream/25 bg-deep-brown/75 px-4 py-1.5 text-xs tracking-wide text-cream backdrop-blur-md">
           {caption}
         </span>
       </motion.div>

@@ -159,7 +159,7 @@ export function HairAndSkinRejuvenationSection() {
               className="hidden items-baseline gap-2 font-serif tabular-nums sm:flex"
               aria-live="polite"
             >
-              <span className="relative inline-block h-[1em] w-[1.6ch] overflow-hidden text-6xl font-light leading-none text-cream">
+              <span className="relative inline-block h-[1.25em] w-[1.8ch] overflow-hidden text-6xl font-light leading-[1.25] text-cream">
                 <motion.span
                   key={active}
                   initial={{ y: "70%", opacity: 0 }}
@@ -209,13 +209,13 @@ export function HairAndSkinRejuvenationSection() {
                 {/* Readability gradients */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-deep-brown via-deep-brown/65 to-deep-brown/25"
+                  className="absolute inset-0 bg-gradient-to-t from-deep-brown via-deep-brown/80 to-deep-brown/40"
                 />
 
                 {/* Index numeral at the crown of the arch */}
                 <span
                   aria-hidden="true"
-                  className={`absolute ${SHAPE.numeral} font-serif font-light italic text-cream/90`}
+                  className={`absolute ${SHAPE.numeral} rounded-full bg-deep-brown/60 px-3.5 py-0.5 font-serif font-light italic text-cream backdrop-blur-sm`}
                 >
                   {pad(idx + 1)}
                 </span>
