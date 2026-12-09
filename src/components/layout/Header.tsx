@@ -34,7 +34,7 @@ export function Header() {
           className="flex items-center transition-opacity duration-300 hover:opacity-80"
         >
           <Image
-            src="/images/dermelle-logo-light.png"
+            src="/images/dermelle-navbar-logo.png"
             alt="DERMELLE"
             width={793}
             height={750}
