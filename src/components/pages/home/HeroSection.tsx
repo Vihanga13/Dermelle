@@ -235,7 +235,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_45%,rgba(216,200,181,0.18),transparent_70%)]"
       />
 
-      <div className="relative mx-auto max-w-[1600px] px-6 pt-12 pb-20 lg:px-10 lg:pt-16 lg:pb-32">
+      <div className="relative mx-auto max-w-[1600px] px-6 pt-10 pb-16 lg:px-10 lg:pt-10 lg:pb-24">
         {/* Wings: a row on mobile, hinged either side of the text on desktop */}
         <div className="relative mx-auto flex w-full max-w-sm justify-center gap-1 lg:absolute lg:inset-0 lg:max-w-none lg:block">
           <Wing
@@ -260,7 +260,7 @@ export function HeroSection() {
         </div>
 
         {/* Centre column */}
-        <div className="relative z-10 mx-auto mt-12 flex max-w-2xl flex-col items-center text-center lg:mt-0 lg:min-h-[36rem] lg:justify-center">
+        <div className="relative z-10 mx-auto mt-10 flex max-w-2xl flex-col items-center text-center lg:mt-0 lg:min-h-[29rem] lg:justify-center">
           {/* Butterfly body: a hairline that draws in above the text */}
           <motion.span
             aria-hidden="true"
@@ -268,14 +268,14 @@ export function HeroSection() {
             animate={{ scaleY: 1 }}
             transition={{ duration: 1.2, delay: 0.5, ease: LUXURY_EASE }}
             style={{ transformOrigin: "top" }}
-            className="mb-8 hidden h-16 w-px bg-gradient-to-b from-transparent to-sand/70 lg:block"
+            className="mb-5 hidden h-10 w-px bg-gradient-to-b from-transparent to-sand/70 lg:block"
           />
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.6, ease: LUXURY_EASE }}
-            className="mb-6 text-sm tracking-wide text-sand"
+            className="mb-4 text-sm tracking-wide text-sand"
           >
             Advanced aesthetic skin and hair clinic
           </motion.p>
@@ -355,13 +355,13 @@ export function HeroSection() {
             animate={{ scaleY: 1 }}
             transition={{ duration: 1.2, delay: 1.5, ease: LUXURY_EASE }}
             style={{ transformOrigin: "top" }}
-            className="mt-10 hidden h-14 w-px bg-gradient-to-b from-sand/70 to-transparent lg:block"
+            className="mt-6 hidden h-10 w-px bg-gradient-to-b from-sand/70 to-transparent lg:block"
           />
         </div>
       </div>
 
       {/* Treatment marquee */}
-      <div className="relative border-y border-cream/10 bg-black/25 py-6">
+      <div className="relative border-y border-cream/10 bg-black/25 py-5">
         <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           <motion.ul
             className="flex w-max items-center gap-10 whitespace-nowrap"
@@ -386,7 +386,7 @@ export function HeroSection() {
       </div>
 
       {/* Rotating booking badge straddling the marquee edge (desktop) */}
-      <div className="absolute bottom-[5.25rem] left-1/2 z-20 hidden -translate-x-1/2 lg:block">
+      <div className="absolute bottom-[4.25rem] left-1/2 z-20 hidden -translate-x-1/2 lg:block">
         <BookingBadge onClick={() => openBooking()} />
       </div>
     </section>
