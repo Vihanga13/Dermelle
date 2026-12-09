@@ -98,10 +98,10 @@ export function Header() {
           animate={{ y: hidden ? "-140%" : 0, opacity: hidden ? 0 : 1 }}
           transition={{ duration: 0.5, ease: LUXURY_EASE }}
           onFocusCapture={() => setHidden(false)}
-          className={`pointer-events-auto grid w-full max-w-[1180px] grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full border border-sand/70 py-1.5 pl-5 pr-2.5 backdrop-blur-xl transition-[background-color,box-shadow] duration-500 ${
+          className={`pointer-events-auto grid w-full max-w-[1180px] grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full border border-cream/15 py-1.5 pl-5 pr-2.5 backdrop-blur-xl transition-[background-color,box-shadow] duration-500 ${
             scrolled
-              ? "bg-cream/90 shadow-[0_12px_40px_-12px_rgba(53,29,18,0.22)]"
-              : "bg-cream/70 shadow-[0_6px_24px_-14px_rgba(53,29,18,0.12)]"
+              ? "bg-deep-brown/95 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.55)]"
+              : "bg-deep-brown/85 shadow-[0_6px_24px_-14px_rgba(0,0,0,0.4)]"
           }`}
         >
           {/* Logo */}
@@ -111,7 +111,7 @@ export function Header() {
             className="flex items-center transition-opacity duration-300 hover:opacity-80"
           >
             <Image
-              src="/images/dermelle-navbar-logo.png"
+              src="/images/dermelle-logo-light.png"
               alt="DERMELLE"
               width={793}
               height={750}
@@ -138,14 +138,14 @@ export function Header() {
                   onFocus={() => setHovered(link.href)}
                   onBlur={() => setHovered(null)}
                   className={`relative z-0 rounded-full px-5 py-2.5 text-sm tracking-wide transition-colors duration-300 ${
-                    underPill ? "text-cream" : "text-muted-ink"
+                    underPill ? "text-deep-brown font-medium" : "text-taupe-light hover:text-cream"
                   }`}
                 >
                   {underPill && (
                     <motion.span
                       layoutId="navPill"
                       transition={{ duration: 0.45, ease: LUXURY_EASE }}
-                      className="absolute inset-0 -z-10 rounded-full bg-deep-brown"
+                      className="absolute inset-0 -z-10 rounded-full bg-beige"
                     />
                   )}
                   {link.label}
@@ -162,11 +162,11 @@ export function Header() {
               type="button"
               onClick={openCart}
               aria-label={`Open shopping bag with ${totalItems} items`}
-              className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-charcoal transition-colors duration-300 hover:bg-sand/50"
+              className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-cream transition-colors duration-300 hover:bg-cream/10"
             >
               <ShoppingBag className="h-5 w-5" strokeWidth={1.25} />
               {totalItems > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-taupe px-1 text-[10px] font-medium text-cream">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-beige px-1 text-[10px] font-medium text-deep-brown">
                   {totalItems}
                 </span>
               )}
@@ -175,7 +175,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => openBooking()}
-              className="group hidden cursor-pointer items-center gap-2 rounded-full bg-sand px-5 py-2.5 text-sm font-medium tracking-wide text-deep-brown transition-colors duration-300 hover:bg-taupe hover:text-cream sm:inline-flex"
+              className="group hidden cursor-pointer items-center gap-2 rounded-full bg-beige px-5 py-2.5 text-sm font-medium tracking-wide text-deep-brown transition-colors duration-300 hover:bg-cream sm:inline-flex"
             >
               Book consultation
               <ArrowRight
@@ -189,7 +189,7 @@ export function Header() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-deep-brown text-cream transition-colors duration-300 hover:bg-taupe-dark lg:hidden"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-beige text-deep-brown transition-colors duration-300 hover:bg-cream lg:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={1.25} />
             </button>
