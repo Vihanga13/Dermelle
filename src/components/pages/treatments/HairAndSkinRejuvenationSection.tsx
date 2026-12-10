@@ -43,8 +43,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 const SHAPES = {
   leaf: {
-    frame: "rounded-tl-[170px] rounded-br-[170px] rounded-tr-2xl rounded-bl-2xl",
-    numeral: "left-7 top-7 text-5xl",
+    frame: "rounded-tl-[64px] rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl",
+    numeral: "left-5 top-5 text-4xl",
   },
   pill: {
     frame: "rounded-[999px]",

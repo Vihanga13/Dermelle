@@ -136,6 +136,52 @@ function MaskLine({
   );
 }
 
+const SNOWFLAKES = Array.from({ length: 34 }, (_, i) => ({
+  id: i,
+  left: ((i * 29 + 7) % 98) + 1,
+  size: 4 + (i % 5),
+  duration: 8 + (i % 7) * 1.4,
+  delay: -((i * 1.3) % 12),
+  drift: (i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 6),
+  opacity: 0.5 + (i % 4) * 0.12,
+}));
+
+function Snowfall() {
+  const reduce = useReducedMotion();
+  if (reduce) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+    >
+      {SNOWFLAKES.map((flake) => (
+        <motion.span
+          key={flake.id}
+          className="absolute -top-4 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]"
+          style={{
+            left: `${flake.left}%`,
+            width: flake.size,
+            height: flake.size,
+          }}
+          initial={{ y: "-5vh", x: 0, opacity: 0 }}
+          animate={{
+            y: "110vh",
+            x: [0, flake.drift, -flake.drift * 0.6, flake.drift * 0.4, 0],
+            opacity: [0, flake.opacity, flake.opacity, 0],
+          }}
+          transition={{
+            duration: flake.duration,
+            delay: flake.delay,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function HeroSection() {
   const { openBooking } = useBooking();
   const reduce = useReducedMotion();
@@ -194,6 +240,9 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-[58%] h-[calc(var(--w)*4)] w-[calc(var(--w)*4)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sand/50 blur-3xl"
       />
+
+      {/* Gentle falling snow effect */}
+      <Snowfall />
 
       <div className="relative mx-auto max-w-[1520px] px-6 text-center lg:px-10">
         <motion.p
