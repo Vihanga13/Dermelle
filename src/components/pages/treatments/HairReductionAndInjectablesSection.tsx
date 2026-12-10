@@ -28,7 +28,7 @@ const images = [
 
 /** Same leaf shape as the hair and skin section */
 const LEAF =
-  "rounded-tl-[170px] rounded-br-2xl rounded-tr-2xl rounded-bl-2xl";
+  "rounded-tl-[64px] rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -180,7 +180,7 @@ export function HairReductionAndInjectablesSection() {
                   />
 
                   {/* Caption for the active treatment */}
-                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-full border border-cream/40 bg-cream/95 px-5 py-3 backdrop-blur-md shadow-sm">
+                  <div className="absolute inset-x-6 bottom-5 flex items-center justify-between gap-3 rounded-full border border-cream/40 bg-cream/95 px-5 py-3 backdrop-blur-md shadow-sm">
                     <motion.span
                       key={`title-${active}`}
                       initial={{ opacity: 0, y: 8 }}

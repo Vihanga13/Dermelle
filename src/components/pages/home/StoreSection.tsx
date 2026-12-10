@@ -14,9 +14,9 @@ import { useCart } from "@/context/CartContext";
 import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
 
 const LEAF =
-  "rounded-tl-[130px] rounded-br-[130px] rounded-tr-2xl rounded-bl-2xl";
+  "rounded-tl-[64px] rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl";
 const LEAF_MIRROR =
-  "rounded-tr-[130px] rounded-bl-[130px] rounded-tl-2xl rounded-br-2xl";
+  "rounded-tr-[64px] rounded-bl-[64px] rounded-tl-2xl rounded-br-2xl";
 
 const formatPrice = (n: number) => `$${n}`;
 const pad = (n: number) => String(n).padStart(2, "0");

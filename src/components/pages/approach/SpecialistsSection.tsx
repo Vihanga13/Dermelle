@@ -18,9 +18,9 @@ import { FadeUp } from "@/components/ui/MotionPrimitives";
  */
 
 const LEAF =
-  "rounded-tl-[140px] rounded-br-[140px] rounded-tr-2xl rounded-bl-2xl";
+  "rounded-tl-[64px] rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl";
 const LEAF_MIRROR =
-  "rounded-tr-[140px] rounded-bl-[140px] rounded-tl-2xl rounded-br-2xl";
+  "rounded-tr-[64px] rounded-bl-[64px] rounded-tl-2xl rounded-br-2xl";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -168,16 +168,15 @@ export function SpecialistsSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-deep-brown/85 via-deep-brown/25 to-deep-brown/25"
+                        className="absolute inset-0 bg-gradient-to-t from-deep-brown/60 via-transparent to-transparent"
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute left-1/2 top-5 -translate-x-1/2 rounded-full bg-deep-brown/60 px-3 py-0.5 font-serif text-2xl font-light italic text-cream backdrop-blur-sm"
+                        className={`absolute top-4 rounded-full bg-deep-brown/70 px-3 py-0.5 font-serif text-xl font-light italic text-cream backdrop-blur-sm ${
+                          i % 2 === 0 ? "right-4" : "left-4"
+                        }`}
                       >
                         {pad(i + 1)}
-                      </span>
-                      <span className="absolute bottom-4 left-1/2 max-w-[85%] -translate-x-1/2 truncate rounded-full border border-cream/25 bg-deep-brown/75 px-4 py-1.5 text-xs tracking-wide text-cream backdrop-blur-md">
-                        {s.specialty}
                       </span>
                     </div>
                     <div className="mt-6 px-1">
@@ -192,6 +191,10 @@ export function SpecialistsSection() {
                       </p>
                       <p className="mt-4 text-sm leading-[1.7] text-taupe-light">
                         {s.bio}
+                      </p>
+                      <p className="mt-4 flex items-center gap-3 text-xs tracking-wide text-cream">
+                        <span className="h-px w-6 bg-sand" />
+                        {s.specialty}
                       </p>
                     </div>
                   </article>
