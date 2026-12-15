@@ -1,9 +1,8 @@
-import { existsSync } from "node:fs";
-import { defineConfig, env } from "@prisma/prisma7/config";
 
-if (existsSync(".env.local") && typeof process.loadEnvFile === "function") {
-  process.loadEnvFile(".env.local");
-}
+import { config } from "dotenv";
+import { defineConfig, env } from "prisma/config";
+
+config({ path: ".env.local" });
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -11,6 +10,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: env("DIRECT_URL") || env("DATABASE_URL"),
+    url: env("DIRECT_URL"),
   },
 });
