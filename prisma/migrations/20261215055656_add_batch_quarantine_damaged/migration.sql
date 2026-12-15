@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "StockBatch" ADD COLUMN     "damagedQty" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "quarantinedQty" INTEGER NOT NULL DEFAULT 0;

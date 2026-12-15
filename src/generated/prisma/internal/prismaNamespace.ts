@@ -976,6 +976,8 @@ export const StockBatchScalarFieldEnum = {
   supplierId: 'supplierId',
   initialQty: 'initialQty',
   remainingQty: 'remainingQty',
+  quarantinedQty: 'quarantinedQty',
+  damagedQty: 'damagedQty',
   unitCost: 'unitCost',
   manufacturedAt: 'manufacturedAt',
   expiresAt: 'expiresAt',

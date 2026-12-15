@@ -6,6 +6,7 @@ import {
   ArrowUpFromLine,
   Boxes,
   History,
+  RotateCcw,
   Search,
   SlidersHorizontal,
 } from "lucide-react";
@@ -19,6 +20,7 @@ import {
 } from "./StockInModal";
 import { StockOutModal } from "./StockOutModal";
 import { StockAdjustModal } from "./StockAdjustModal";
+import { StockReturnModal } from "./StockReturnModal";
 
 interface BatchRow {
   id: string;
@@ -26,6 +28,8 @@ interface BatchRow {
   batchNumber: string;
   initialQty: number;
   remainingQty: number;
+  quarantinedQty: number;
+  damagedQty: number;
   unitCost: number;
   manufacturedAt: string | null;
   expiresAt: string | null;
@@ -79,6 +83,7 @@ export function StockManager({
   const [stockOutOpen, setStockOutOpen] = useState(false);
   const [adjustBatchId, setAdjustBatchId] = useState<string | null>(null);
   const [adjustOpen, setAdjustOpen] = useState(false);
+  const [returnOpen, setReturnOpen] = useState(false);
 
   const loadStock = useCallback(async () => {
     setLoading(true);
@@ -127,6 +132,15 @@ export function StockManager({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+              <button
+                type="button"
+                disabled={batches.length === 0}
+                onClick={() => setReturnOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-warm bg-white px-5 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal transition-colors hover:bg-beige disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
+                Return
+              </button>
               <button
                 type="button"
                 disabled={batches.length === 0}
@@ -279,7 +293,23 @@ export function StockManager({
                               {b.supplier?.name ?? "—"}
                             </td>
                             <td className="whitespace-nowrap px-5 py-4 text-right text-xs font-medium text-charcoal">
-                              {b.remainingQty} / {b.initialQty}
+                              <span>
+                                {b.remainingQty} / {b.initialQty}
+                              </span>
+                              {(b.quarantinedQty > 0 || b.damagedQty > 0) && (
+                                <div className="mt-1 flex justify-end gap-1">
+                                  {b.quarantinedQty > 0 && (
+                                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] text-amber-900">
+                                      Q: {b.quarantinedQty}
+                                    </span>
+                                  )}
+                                  {b.damagedQty > 0 && (
+                                    <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] text-rose-800">
+                                      D: {b.damagedQty}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
                             </td>
                             <td className="whitespace-nowrap px-5 py-4 text-right text-xs text-charcoal">
                               {formatLkr(b.unitCost)}
@@ -368,6 +398,8 @@ export function StockManager({
                                   ? "bg-rose-50 text-rose-800"
                                   : m.type === "ADJUSTMENT"
                                   ? "bg-amber-50 text-amber-900"
+                                  : m.type === "RETURN"
+                                  ? "bg-sky-50 text-sky-900"
                                   : "bg-emerald-50 text-emerald-800"
                               }`}
                             >
@@ -460,6 +492,18 @@ export function StockManager({
             setAdjustOpen(false);
             setAdjustBatchId(null);
           }}
+        />
+      )}
+
+      {returnOpen && (
+        <StockReturnModal
+          products={products}
+          batches={batches}
+          onSaved={() => {
+            setReturnOpen(false);
+            loadStock();
+          }}
+          onClose={() => setReturnOpen(false)}
         />
       )}
     </div>

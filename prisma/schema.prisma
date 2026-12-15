@@ -97,6 +97,8 @@ model StockBatch {
   supplierId     String?
   initialQty     Int
   remainingQty   Int
+  quarantinedQty Int             @default(0)
+  damagedQty     Int             @default(0)
   unitCost       Decimal         @db.Decimal(10, 2)
   manufacturedAt DateTime?
   expiresAt      DateTime?

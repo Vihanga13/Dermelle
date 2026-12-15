@@ -3,15 +3,20 @@
 import React from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   Boxes,
+  Clock,
   FolderTree,
   Package,
+  PackageX,
+  ShieldAlert,
   Truck,
   ArrowLeftRight,
   Users,
 } from "lucide-react";
 import type { AdminSessionPayload } from "@/lib/admin/token";
+import type { InventoryAlertsData } from "@/lib/admin/inventory-alerts";
 import { AdminTopBar } from "./AdminTopBar";
 
 export interface AdminDashboardStats {
@@ -26,12 +31,14 @@ export interface AdminDashboardStats {
 interface AdminDashboardShellProps {
   user: AdminSessionPayload;
   stats: AdminDashboardStats;
+  alerts: InventoryAlertsData["summary"];
   dbReady: boolean;
 }
 
 export function AdminDashboardShell({
   user,
   stats,
+  alerts,
   dbReady,
 }: AdminDashboardShellProps) {
   const statCards = [
@@ -99,6 +106,83 @@ export function AdminDashboardShell({
               to create the inventory tables in Supabase.
             </div>
           )}
+
+          {/* Dashboard Alerts */}
+          <div className="mb-10">
+            <div className="mb-4 flex items-center justify-between">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-taupe-dark">
+                Inventory Alerts
+              </p>
+              <Link
+                href="/admin/alerts"
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal hover:text-taupe-dark"
+              >
+                View All Alerts
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.25} />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <Link
+                href="/admin/alerts"
+                className="rounded-2xl border border-border-warm bg-white p-5 transition-colors hover:border-taupe"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink">
+                    Expired Batches
+                  </span>
+                  <PackageX className="h-4 w-4 text-red-700" strokeWidth={1.25} />
+                </div>
+                <p className="mt-3 font-serif text-3xl font-light text-charcoal">
+                  {alerts.expiredBatchesCount}
+                </p>
+              </Link>
+
+              <Link
+                href="/admin/alerts"
+                className="rounded-2xl border border-border-warm bg-white p-5 transition-colors hover:border-taupe"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink">
+                    Near-Expiry (≤ 30d)
+                  </span>
+                  <Clock className="h-4 w-4 text-amber-800" strokeWidth={1.25} />
+                </div>
+                <p className="mt-3 font-serif text-3xl font-light text-charcoal">
+                  {alerts.nearExpiryCount}
+                </p>
+              </Link>
+
+              <Link
+                href="/admin/alerts"
+                className="rounded-2xl border border-border-warm bg-white p-5 transition-colors hover:border-taupe"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink">
+                    Low-Stock Products
+                  </span>
+                  <AlertTriangle className="h-4 w-4 text-amber-900" strokeWidth={1.25} />
+                </div>
+                <p className="mt-3 font-serif text-3xl font-light text-charcoal">
+                  {alerts.lowStockCount}
+                </p>
+              </Link>
+
+              <Link
+                href="/admin/alerts"
+                className="rounded-2xl border border-border-warm bg-white p-5 transition-colors hover:border-taupe"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink">
+                    Quarantined Stock
+                  </span>
+                  <ShieldAlert className="h-4 w-4 text-taupe-dark" strokeWidth={1.25} />
+                </div>
+                <p className="mt-3 font-serif text-3xl font-light text-charcoal">
+                  {alerts.totalQuarantinedQty}
+                </p>
+              </Link>
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {statCards.map((card) => {

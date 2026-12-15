@@ -29,12 +29,16 @@ export type AggregateStockBatch = {
 export type StockBatchAvgAggregateOutputType = {
   initialQty: number | null
   remainingQty: number | null
+  quarantinedQty: number | null
+  damagedQty: number | null
   unitCost: runtime.Decimal | null
 }
 
 export type StockBatchSumAggregateOutputType = {
   initialQty: number | null
   remainingQty: number | null
+  quarantinedQty: number | null
+  damagedQty: number | null
   unitCost: runtime.Decimal | null
 }
 
@@ -45,6 +49,8 @@ export type StockBatchMinAggregateOutputType = {
   supplierId: string | null
   initialQty: number | null
   remainingQty: number | null
+  quarantinedQty: number | null
+  damagedQty: number | null
   unitCost: runtime.Decimal | null
   manufacturedAt: Date | null
   expiresAt: Date | null
@@ -60,6 +66,8 @@ export type StockBatchMaxAggregateOutputType = {
   supplierId: string | null
   initialQty: number | null
   remainingQty: number | null
+  quarantinedQty: number | null
+  damagedQty: number | null
   unitCost: runtime.Decimal | null
   manufacturedAt: Date | null
   expiresAt: Date | null
@@ -75,6 +83,8 @@ export type StockBatchCountAggregateOutputType = {
   supplierId: number
   initialQty: number
   remainingQty: number
+  quarantinedQty: number
+  damagedQty: number
   unitCost: number
   manufacturedAt: number
   expiresAt: number
@@ -88,12 +98,16 @@ export type StockBatchCountAggregateOutputType = {
 export type StockBatchAvgAggregateInputType = {
   initialQty?: true
   remainingQty?: true
+  quarantinedQty?: true
+  damagedQty?: true
   unitCost?: true
 }
 
 export type StockBatchSumAggregateInputType = {
   initialQty?: true
   remainingQty?: true
+  quarantinedQty?: true
+  damagedQty?: true
   unitCost?: true
 }
 
@@ -104,6 +118,8 @@ export type StockBatchMinAggregateInputType = {
   supplierId?: true
   initialQty?: true
   remainingQty?: true
+  quarantinedQty?: true
+  damagedQty?: true
   unitCost?: true
   manufacturedAt?: true
   expiresAt?: true
@@ -119,6 +135,8 @@ export type StockBatchMaxAggregateInputType = {
   supplierId?: true
   initialQty?: true
   remainingQty?: true
+  quarantinedQty?: true
+  damagedQty?: true
   unitCost?: true
   manufacturedAt?: true
   expiresAt?: true
@@ -134,6 +152,8 @@ export type StockBatchCountAggregateInputType = {
   supplierId?: true
   initialQty?: true
   remainingQty?: true
+  quarantinedQty?: true
+  damagedQty?: true
   unitCost?: true
   manufacturedAt?: true
   expiresAt?: true
@@ -236,6 +256,8 @@ export type StockBatchGroupByOutputType = {
   supplierId: string | null
   initialQty: number
   remainingQty: number
+  quarantinedQty: number
+  damagedQty: number
   unitCost: runtime.Decimal
   manufacturedAt: Date | null
   expiresAt: Date | null
@@ -274,6 +296,8 @@ export type StockBatchWhereInput = {
   supplierId?: Prisma.StringNullableFilter<"StockBatch"> | string | null
   initialQty?: Prisma.IntFilter<"StockBatch"> | number
   remainingQty?: Prisma.IntFilter<"StockBatch"> | number
+  quarantinedQty?: Prisma.IntFilter<"StockBatch"> | number
+  damagedQty?: Prisma.IntFilter<"StockBatch"> | number
   unitCost?: Prisma.DecimalFilter<"StockBatch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.DateTimeNullableFilter<"StockBatch"> | Date | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"StockBatch"> | Date | string | null
@@ -292,6 +316,8 @@ export type StockBatchOrderByWithRelationInput = {
   supplierId?: Prisma.SortOrderInput | Prisma.SortOrder
   initialQty?: Prisma.SortOrder
   remainingQty?: Prisma.SortOrder
+  quarantinedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   manufacturedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -314,6 +340,8 @@ export type StockBatchWhereUniqueInput = Prisma.AtLeast<{
   supplierId?: Prisma.StringNullableFilter<"StockBatch"> | string | null
   initialQty?: Prisma.IntFilter<"StockBatch"> | number
   remainingQty?: Prisma.IntFilter<"StockBatch"> | number
+  quarantinedQty?: Prisma.IntFilter<"StockBatch"> | number
+  damagedQty?: Prisma.IntFilter<"StockBatch"> | number
   unitCost?: Prisma.DecimalFilter<"StockBatch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.DateTimeNullableFilter<"StockBatch"> | Date | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"StockBatch"> | Date | string | null
@@ -332,6 +360,8 @@ export type StockBatchOrderByWithAggregationInput = {
   supplierId?: Prisma.SortOrderInput | Prisma.SortOrder
   initialQty?: Prisma.SortOrder
   remainingQty?: Prisma.SortOrder
+  quarantinedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   manufacturedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -355,6 +385,8 @@ export type StockBatchScalarWhereWithAggregatesInput = {
   supplierId?: Prisma.StringNullableWithAggregatesFilter<"StockBatch"> | string | null
   initialQty?: Prisma.IntWithAggregatesFilter<"StockBatch"> | number
   remainingQty?: Prisma.IntWithAggregatesFilter<"StockBatch"> | number
+  quarantinedQty?: Prisma.IntWithAggregatesFilter<"StockBatch"> | number
+  damagedQty?: Prisma.IntWithAggregatesFilter<"StockBatch"> | number
   unitCost?: Prisma.DecimalWithAggregatesFilter<"StockBatch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockBatch"> | Date | string | null
   expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockBatch"> | Date | string | null
@@ -368,6 +400,8 @@ export type StockBatchCreateInput = {
   batchNumber: string
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -386,6 +420,8 @@ export type StockBatchUncheckedCreateInput = {
   supplierId?: string | null
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -400,6 +436,8 @@ export type StockBatchUpdateInput = {
   batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -418,6 +456,8 @@ export type StockBatchUncheckedUpdateInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -434,6 +474,8 @@ export type StockBatchCreateManyInput = {
   supplierId?: string | null
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -447,6 +489,8 @@ export type StockBatchUpdateManyMutationInput = {
   batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -462,6 +506,8 @@ export type StockBatchUncheckedUpdateManyInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -492,6 +538,8 @@ export type StockBatchCountOrderByAggregateInput = {
   supplierId?: Prisma.SortOrder
   initialQty?: Prisma.SortOrder
   remainingQty?: Prisma.SortOrder
+  quarantinedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   manufacturedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -503,6 +551,8 @@ export type StockBatchCountOrderByAggregateInput = {
 export type StockBatchAvgOrderByAggregateInput = {
   initialQty?: Prisma.SortOrder
   remainingQty?: Prisma.SortOrder
+  quarantinedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
 }
 
@@ -513,6 +563,8 @@ export type StockBatchMaxOrderByAggregateInput = {
   supplierId?: Prisma.SortOrder
   initialQty?: Prisma.SortOrder
   remainingQty?: Prisma.SortOrder
+  quarantinedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   manufacturedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -528,6 +580,8 @@ export type StockBatchMinOrderByAggregateInput = {
   supplierId?: Prisma.SortOrder
   initialQty?: Prisma.SortOrder
   remainingQty?: Prisma.SortOrder
+  quarantinedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   manufacturedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -539,6 +593,8 @@ export type StockBatchMinOrderByAggregateInput = {
 export type StockBatchSumOrderByAggregateInput = {
   initialQty?: Prisma.SortOrder
   remainingQty?: Prisma.SortOrder
+  quarantinedQty?: Prisma.SortOrder
+  damagedQty?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
 }
 
@@ -656,6 +712,8 @@ export type StockBatchCreateWithoutSupplierInput = {
   batchNumber: string
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -672,6 +730,8 @@ export type StockBatchUncheckedCreateWithoutSupplierInput = {
   productId: string
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -717,6 +777,8 @@ export type StockBatchScalarWhereInput = {
   supplierId?: Prisma.StringNullableFilter<"StockBatch"> | string | null
   initialQty?: Prisma.IntFilter<"StockBatch"> | number
   remainingQty?: Prisma.IntFilter<"StockBatch"> | number
+  quarantinedQty?: Prisma.IntFilter<"StockBatch"> | number
+  damagedQty?: Prisma.IntFilter<"StockBatch"> | number
   unitCost?: Prisma.DecimalFilter<"StockBatch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.DateTimeNullableFilter<"StockBatch"> | Date | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"StockBatch"> | Date | string | null
@@ -730,6 +792,8 @@ export type StockBatchCreateWithoutProductInput = {
   batchNumber: string
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -746,6 +810,8 @@ export type StockBatchUncheckedCreateWithoutProductInput = {
   supplierId?: string | null
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -786,6 +852,8 @@ export type StockBatchCreateWithoutMovementsInput = {
   batchNumber: string
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -803,6 +871,8 @@ export type StockBatchUncheckedCreateWithoutMovementsInput = {
   supplierId?: string | null
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -832,6 +902,8 @@ export type StockBatchUpdateWithoutMovementsInput = {
   batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -849,6 +921,8 @@ export type StockBatchUncheckedUpdateWithoutMovementsInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -863,6 +937,8 @@ export type StockBatchCreateManySupplierInput = {
   productId: string
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -876,6 +952,8 @@ export type StockBatchUpdateWithoutSupplierInput = {
   batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -892,6 +970,8 @@ export type StockBatchUncheckedUpdateWithoutSupplierInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -907,6 +987,8 @@ export type StockBatchUncheckedUpdateManyWithoutSupplierInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -921,6 +1003,8 @@ export type StockBatchCreateManyProductInput = {
   supplierId?: string | null
   initialQty: number
   remainingQty: number
+  quarantinedQty?: number
+  damagedQty?: number
   unitCost: runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Date | string | null
   expiresAt?: Date | string | null
@@ -934,6 +1018,8 @@ export type StockBatchUpdateWithoutProductInput = {
   batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -950,6 +1036,8 @@ export type StockBatchUncheckedUpdateWithoutProductInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -965,6 +1053,8 @@ export type StockBatchUncheckedUpdateManyWithoutProductInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   initialQty?: Prisma.IntFieldUpdateOperationsInput | number
   remainingQty?: Prisma.IntFieldUpdateOperationsInput | number
+  quarantinedQty?: Prisma.IntFieldUpdateOperationsInput | number
+  damagedQty?: Prisma.IntFieldUpdateOperationsInput | number
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   manufacturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1011,6 +1101,8 @@ export type StockBatchSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   supplierId?: boolean
   initialQty?: boolean
   remainingQty?: boolean
+  quarantinedQty?: boolean
+  damagedQty?: boolean
   unitCost?: boolean
   manufacturedAt?: boolean
   expiresAt?: boolean
@@ -1030,6 +1122,8 @@ export type StockBatchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   supplierId?: boolean
   initialQty?: boolean
   remainingQty?: boolean
+  quarantinedQty?: boolean
+  damagedQty?: boolean
   unitCost?: boolean
   manufacturedAt?: boolean
   expiresAt?: boolean
@@ -1047,6 +1141,8 @@ export type StockBatchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   supplierId?: boolean
   initialQty?: boolean
   remainingQty?: boolean
+  quarantinedQty?: boolean
+  damagedQty?: boolean
   unitCost?: boolean
   manufacturedAt?: boolean
   expiresAt?: boolean
@@ -1064,6 +1160,8 @@ export type StockBatchSelectScalar = {
   supplierId?: boolean
   initialQty?: boolean
   remainingQty?: boolean
+  quarantinedQty?: boolean
+  damagedQty?: boolean
   unitCost?: boolean
   manufacturedAt?: boolean
   expiresAt?: boolean
@@ -1072,7 +1170,7 @@ export type StockBatchSelectScalar = {
   updatedAt?: boolean
 }
 
-export type StockBatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "batchNumber" | "productId" | "supplierId" | "initialQty" | "remainingQty" | "unitCost" | "manufacturedAt" | "expiresAt" | "receivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["stockBatch"]>
+export type StockBatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "batchNumber" | "productId" | "supplierId" | "initialQty" | "remainingQty" | "quarantinedQty" | "damagedQty" | "unitCost" | "manufacturedAt" | "expiresAt" | "receivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["stockBatch"]>
 export type StockBatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.StockBatch$supplierArgs<ExtArgs>
@@ -1102,6 +1200,8 @@ export type $StockBatchPayload<ExtArgs extends runtime.Types.Extensions.Internal
     supplierId: string | null
     initialQty: number
     remainingQty: number
+    quarantinedQty: number
+    damagedQty: number
     unitCost: runtime.Decimal
     manufacturedAt: Date | null
     expiresAt: Date | null
@@ -1540,6 +1640,8 @@ export interface StockBatchFieldRefs {
   readonly supplierId: Prisma.FieldRef<"StockBatch", 'String'>
   readonly initialQty: Prisma.FieldRef<"StockBatch", 'Int'>
   readonly remainingQty: Prisma.FieldRef<"StockBatch", 'Int'>
+  readonly quarantinedQty: Prisma.FieldRef<"StockBatch", 'Int'>
+  readonly damagedQty: Prisma.FieldRef<"StockBatch", 'Int'>
   readonly unitCost: Prisma.FieldRef<"StockBatch", 'Decimal'>
   readonly manufacturedAt: Prisma.FieldRef<"StockBatch", 'DateTime'>
   readonly expiresAt: Prisma.FieldRef<"StockBatch", 'DateTime'>
