@@ -1,20 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
+  ArrowRight,
   Boxes,
   FolderTree,
-  LogOut,
   Package,
-  ShieldCheck,
   Truck,
   ArrowLeftRight,
   Users,
 } from "lucide-react";
 import type { AdminSessionPayload } from "@/lib/admin/token";
+import { AdminTopBar } from "./AdminTopBar";
 
 export interface AdminDashboardStats {
   products: number;
@@ -36,68 +34,34 @@ export function AdminDashboardShell({
   stats,
   dbReady,
 }: AdminDashboardShellProps) {
-  const router = useRouter();
-  const [signingOut, setSigningOut] = useState(false);
-
-  const handleLogout = async () => {
-    setSigningOut(true);
-    await fetch("/api/admin/logout", { method: "POST" });
-    router.push("/admin/login");
-    router.refresh();
-  };
-
   const statCards = [
-    { label: "Products", value: stats.products, icon: Package },
+    {
+      label: "Products",
+      value: stats.products,
+      icon: Package,
+      href: "/admin/products",
+    },
     { label: "Categories", value: stats.categories, icon: FolderTree },
     { label: "Suppliers", value: stats.suppliers, icon: Truck },
-    { label: "Stock Batches", value: stats.batches, icon: Boxes },
-    { label: "Stock Movements", value: stats.movements, icon: ArrowLeftRight },
+    {
+      label: "Stock Batches",
+      value: stats.batches,
+      icon: Boxes,
+      href: "/admin/stock",
+    },
+    {
+      label: "Stock Movements",
+      value: stats.movements,
+      icon: ArrowLeftRight,
+      href: "/admin/stock",
+    },
     { label: "Admin Users", value: stats.users, icon: Users },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-cream">
-      {/* Admin Top Bar */}
-      <header className="border-b border-border-warm bg-deep-brown text-cream">
-        <div className="mx-auto flex h-20 max-w-[1520px] items-center justify-between px-6 lg:px-10">
-          <div className="flex items-center gap-4">
-            <Link href="/" aria-label="DERMELLE Home">
-              <Image
-                src="/images/dermelle-logo-light.png"
-                alt="DERMELLE"
-                width={793}
-                height={750}
-                className="h-12 w-auto object-contain"
-              />
-            </Link>
-            <span className="hidden sm:inline-block h-6 w-px bg-taupe/30" />
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-sand">
-              <ShieldCheck className="h-3.5 w-3.5 text-taupe" strokeWidth={1.25} />
-              Admin Portal
-            </span>
-          </div>
+      <AdminTopBar user={user} />
 
-          <div className="flex items-center gap-4">
-            <div className="hidden text-right sm:block">
-              <p className="text-xs font-medium text-beige">{user.name}</p>
-              <p className="text-[10px] uppercase tracking-[0.12em] text-taupe-light">
-                {user.role} · {user.email}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={signingOut}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-cream/25 bg-espresso px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-taupe-dark disabled:opacity-60"
-            >
-              <LogOut className="h-3.5 w-3.5" strokeWidth={1.25} />
-              {signingOut ? "Signing out..." : "Sign out"}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
       <main className="flex-1 py-12 lg:py-16">
         <div className="mx-auto max-w-[1520px] px-6 lg:px-10">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -109,12 +73,21 @@ export function AdminDashboardShell({
                 Welcome back, {user.name}
               </h1>
             </div>
-            <Link
-              href="/"
-              className="text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal underline underline-offset-8 decoration-taupe hover:text-taupe-dark"
-            >
-              View Public Website
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/admin/products"
+                className="inline-flex items-center gap-2 rounded-full bg-deep-brown px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-taupe-dark"
+              >
+                Manage Products
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.25} />
+              </Link>
+              <Link
+                href="/"
+                className="text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal underline underline-offset-8 decoration-taupe hover:text-taupe-dark"
+              >
+                View Public Website
+              </Link>
+            </div>
           </div>
 
           {!dbReady && (
@@ -127,15 +100,11 @@ export function AdminDashboardShell({
             </div>
           )}
 
-          {/* Stats Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {statCards.map((card) => {
               const Icon = card.icon;
-              return (
-                <div
-                  key={card.label}
-                  className="rounded-2xl border border-border-warm bg-white p-6 transition-colors hover:border-taupe"
-                >
+              const content = (
+                <div className="rounded-2xl border border-border-warm bg-white p-6 transition-colors hover:border-taupe">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink">
                       {card.label}
@@ -148,6 +117,14 @@ export function AdminDashboardShell({
                     {card.value}
                   </p>
                 </div>
+              );
+
+              return card.href ? (
+                <Link key={card.label} href={card.href} className="block">
+                  {content}
+                </Link>
+              ) : (
+                <div key={card.label}>{content}</div>
               );
             })}
           </div>
