@@ -108,6 +108,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
           patientPhone: appointment.customer.phone,
           notes,
           totalFee,
+          paymentStatus: totalFee <= 0 ? "PAID" : "UNPAID",
           performedById: session.sub,
           usages:
             usageEntries.length > 0

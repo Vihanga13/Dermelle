@@ -35,6 +35,19 @@ enum AppointmentStatus {
   NO_SHOW
 }
 
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CARD
+  OTHER
+}
+
+enum PaymentStatus {
+  UNPAID
+  PARTIALLY_PAID
+  PAID
+}
+
 model User {
   id           String          @id @default(cuid())
   email        String          @unique
@@ -46,6 +59,7 @@ model User {
   updatedAt    DateTime           @updatedAt
   movements    StockMovement[]
   treatments   TreatmentSession[]
+  payments     Payment[]
 }
 
 model Category {
@@ -185,6 +199,7 @@ model Customer {
   updatedAt         DateTime           @updatedAt
   treatmentSessions TreatmentSession[]
   appointments      Appointment[]
+  payments          Payment[]
 
   @@index([fullName])
   @@index([phone])
@@ -223,6 +238,7 @@ model TreatmentSession {
   patientPhone  String?
   notes         String?
   totalFee      Decimal                    @db.Decimal(10, 2)
+  paymentStatus PaymentStatus              @default(UNPAID)
   performedById String?
   completedAt   DateTime                   @default(now())
   createdAt     DateTime                   @default(now())
@@ -231,10 +247,34 @@ model TreatmentSession {
   appointment   Appointment?               @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
   performedBy   User?                      @relation(fields: [performedById], references: [id], onDelete: SetNull)
   usages        TreatmentConsumptionItem[]
+  payments      Payment[]
 
   @@index([treatmentId, completedAt])
   @@index([customerId])
   @@index([performedById])
+  @@index([paymentStatus])
+}
+
+model Payment {
+  id           String           @id @default(cuid())
+  receiptNumber String          @unique
+  sessionId    String
+  customerId   String?
+  amount       Decimal          @db.Decimal(10, 2)
+  method       PaymentMethod
+  reference    String?
+  notes        String?
+  paidAt       DateTime         @default(now())
+  recordedById String?
+  createdAt    DateTime         @default(now())
+  session      TreatmentSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  customer     Customer?        @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  recordedBy   User?            @relation(fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([sessionId])
+  @@index([customerId])
+  @@index([paidAt])
+  @@index([method])
 }
 
 model TreatmentConsumptionItem {

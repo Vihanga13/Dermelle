@@ -62,6 +62,7 @@ export const ModelName = {
   Customer: 'Customer',
   Appointment: 'Appointment',
   TreatmentSession: 'TreatmentSession',
+  Payment: 'Payment',
   TreatmentConsumptionItem: 'TreatmentConsumptionItem'
 } as const
 
@@ -249,12 +250,30 @@ export const TreatmentSessionScalarFieldEnum = {
   patientPhone: 'patientPhone',
   notes: 'notes',
   totalFee: 'totalFee',
+  paymentStatus: 'paymentStatus',
   performedById: 'performedById',
   completedAt: 'completedAt',
   createdAt: 'createdAt'
 } as const
 
 export type TreatmentSessionScalarFieldEnum = (typeof TreatmentSessionScalarFieldEnum)[keyof typeof TreatmentSessionScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  receiptNumber: 'receiptNumber',
+  sessionId: 'sessionId',
+  customerId: 'customerId',
+  amount: 'amount',
+  method: 'method',
+  reference: 'reference',
+  notes: 'notes',
+  paidAt: 'paidAt',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const TreatmentConsumptionItemScalarFieldEnum = {

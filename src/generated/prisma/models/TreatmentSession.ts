@@ -43,6 +43,7 @@ export type TreatmentSessionMinAggregateOutputType = {
   patientPhone: string | null
   notes: string | null
   totalFee: runtime.Decimal | null
+  paymentStatus: $Enums.PaymentStatus | null
   performedById: string | null
   completedAt: Date | null
   createdAt: Date | null
@@ -57,6 +58,7 @@ export type TreatmentSessionMaxAggregateOutputType = {
   patientPhone: string | null
   notes: string | null
   totalFee: runtime.Decimal | null
+  paymentStatus: $Enums.PaymentStatus | null
   performedById: string | null
   completedAt: Date | null
   createdAt: Date | null
@@ -71,6 +73,7 @@ export type TreatmentSessionCountAggregateOutputType = {
   patientPhone: number
   notes: number
   totalFee: number
+  paymentStatus: number
   performedById: number
   completedAt: number
   createdAt: number
@@ -95,6 +98,7 @@ export type TreatmentSessionMinAggregateInputType = {
   patientPhone?: true
   notes?: true
   totalFee?: true
+  paymentStatus?: true
   performedById?: true
   completedAt?: true
   createdAt?: true
@@ -109,6 +113,7 @@ export type TreatmentSessionMaxAggregateInputType = {
   patientPhone?: true
   notes?: true
   totalFee?: true
+  paymentStatus?: true
   performedById?: true
   completedAt?: true
   createdAt?: true
@@ -123,6 +128,7 @@ export type TreatmentSessionCountAggregateInputType = {
   patientPhone?: true
   notes?: true
   totalFee?: true
+  paymentStatus?: true
   performedById?: true
   completedAt?: true
   createdAt?: true
@@ -224,6 +230,7 @@ export type TreatmentSessionGroupByOutputType = {
   patientPhone: string | null
   notes: string | null
   totalFee: runtime.Decimal
+  paymentStatus: $Enums.PaymentStatus
   performedById: string | null
   completedAt: Date
   createdAt: Date
@@ -261,6 +268,7 @@ export type TreatmentSessionWhereInput = {
   patientPhone?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   notes?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   totalFee?: Prisma.DecimalFilter<"TreatmentSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"TreatmentSession"> | $Enums.PaymentStatus
   performedById?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   completedAt?: Prisma.DateTimeFilter<"TreatmentSession"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"TreatmentSession"> | Date | string
@@ -269,6 +277,7 @@ export type TreatmentSessionWhereInput = {
   appointment?: Prisma.XOR<Prisma.AppointmentNullableScalarRelationFilter, Prisma.AppointmentWhereInput> | null
   performedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   usages?: Prisma.TreatmentConsumptionItemListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
 }
 
 export type TreatmentSessionOrderByWithRelationInput = {
@@ -280,6 +289,7 @@ export type TreatmentSessionOrderByWithRelationInput = {
   patientPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   totalFee?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   performedById?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -288,6 +298,7 @@ export type TreatmentSessionOrderByWithRelationInput = {
   appointment?: Prisma.AppointmentOrderByWithRelationInput
   performedBy?: Prisma.UserOrderByWithRelationInput
   usages?: Prisma.TreatmentConsumptionItemOrderByRelationAggregateInput
+  payments?: Prisma.PaymentOrderByRelationAggregateInput
 }
 
 export type TreatmentSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -302,6 +313,7 @@ export type TreatmentSessionWhereUniqueInput = Prisma.AtLeast<{
   patientPhone?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   notes?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   totalFee?: Prisma.DecimalFilter<"TreatmentSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"TreatmentSession"> | $Enums.PaymentStatus
   performedById?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   completedAt?: Prisma.DateTimeFilter<"TreatmentSession"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"TreatmentSession"> | Date | string
@@ -310,6 +322,7 @@ export type TreatmentSessionWhereUniqueInput = Prisma.AtLeast<{
   appointment?: Prisma.XOR<Prisma.AppointmentNullableScalarRelationFilter, Prisma.AppointmentWhereInput> | null
   performedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   usages?: Prisma.TreatmentConsumptionItemListRelationFilter
+  payments?: Prisma.PaymentListRelationFilter
 }, "id" | "appointmentId">
 
 export type TreatmentSessionOrderByWithAggregationInput = {
@@ -321,6 +334,7 @@ export type TreatmentSessionOrderByWithAggregationInput = {
   patientPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   totalFee?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   performedById?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -343,6 +357,7 @@ export type TreatmentSessionScalarWhereWithAggregatesInput = {
   patientPhone?: Prisma.StringNullableWithAggregatesFilter<"TreatmentSession"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"TreatmentSession"> | string | null
   totalFee?: Prisma.DecimalWithAggregatesFilter<"TreatmentSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusWithAggregatesFilter<"TreatmentSession"> | $Enums.PaymentStatus
   performedById?: Prisma.StringNullableWithAggregatesFilter<"TreatmentSession"> | string | null
   completedAt?: Prisma.DateTimeWithAggregatesFilter<"TreatmentSession"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TreatmentSession"> | Date | string
@@ -354,6 +369,7 @@ export type TreatmentSessionCreateInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
   treatment: Prisma.TreatmentCreateNestedOneWithoutSessionsInput
@@ -361,6 +377,7 @@ export type TreatmentSessionCreateInput = {
   appointment?: Prisma.AppointmentCreateNestedOneWithoutTreatmentSessionInput
   performedBy?: Prisma.UserCreateNestedOneWithoutTreatmentsInput
   usages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionUncheckedCreateInput = {
@@ -372,10 +389,12 @@ export type TreatmentSessionUncheckedCreateInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionUpdateInput = {
@@ -384,6 +403,7 @@ export type TreatmentSessionUpdateInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   treatment?: Prisma.TreatmentUpdateOneRequiredWithoutSessionsNestedInput
@@ -391,6 +411,7 @@ export type TreatmentSessionUpdateInput = {
   appointment?: Prisma.AppointmentUpdateOneWithoutTreatmentSessionNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutTreatmentsNestedInput
   usages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateInput = {
@@ -402,10 +423,12 @@ export type TreatmentSessionUncheckedUpdateInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionCreateManyInput = {
@@ -417,6 +440,7 @@ export type TreatmentSessionCreateManyInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
@@ -428,6 +452,7 @@ export type TreatmentSessionUpdateManyMutationInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -441,6 +466,7 @@ export type TreatmentSessionUncheckedUpdateManyInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -470,6 +496,7 @@ export type TreatmentSessionCountOrderByAggregateInput = {
   patientPhone?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   totalFee?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   performedById?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -488,6 +515,7 @@ export type TreatmentSessionMaxOrderByAggregateInput = {
   patientPhone?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   totalFee?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   performedById?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -502,6 +530,7 @@ export type TreatmentSessionMinOrderByAggregateInput = {
   patientPhone?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   totalFee?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   performedById?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -674,6 +703,24 @@ export type TreatmentSessionUncheckedUpdateOneWithoutAppointmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TreatmentSessionUpdateToOneWithWhereWithoutAppointmentInput, Prisma.TreatmentSessionUpdateWithoutAppointmentInput>, Prisma.TreatmentSessionUncheckedUpdateWithoutAppointmentInput>
 }
 
+export type EnumPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentStatus
+}
+
+export type TreatmentSessionCreateNestedOneWithoutPaymentsInput = {
+  create?: Prisma.XOR<Prisma.TreatmentSessionCreateWithoutPaymentsInput, Prisma.TreatmentSessionUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.TreatmentSessionCreateOrConnectWithoutPaymentsInput
+  connect?: Prisma.TreatmentSessionWhereUniqueInput
+}
+
+export type TreatmentSessionUpdateOneRequiredWithoutPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TreatmentSessionCreateWithoutPaymentsInput, Prisma.TreatmentSessionUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.TreatmentSessionCreateOrConnectWithoutPaymentsInput
+  upsert?: Prisma.TreatmentSessionUpsertWithoutPaymentsInput
+  connect?: Prisma.TreatmentSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TreatmentSessionUpdateToOneWithWhereWithoutPaymentsInput, Prisma.TreatmentSessionUpdateWithoutPaymentsInput>, Prisma.TreatmentSessionUncheckedUpdateWithoutPaymentsInput>
+}
+
 export type TreatmentSessionCreateNestedOneWithoutUsagesInput = {
   create?: Prisma.XOR<Prisma.TreatmentSessionCreateWithoutUsagesInput, Prisma.TreatmentSessionUncheckedCreateWithoutUsagesInput>
   connectOrCreate?: Prisma.TreatmentSessionCreateOrConnectWithoutUsagesInput
@@ -694,12 +741,14 @@ export type TreatmentSessionCreateWithoutPerformedByInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
   treatment: Prisma.TreatmentCreateNestedOneWithoutSessionsInput
   customer?: Prisma.CustomerCreateNestedOneWithoutTreatmentSessionsInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutTreatmentSessionInput
   usages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionUncheckedCreateWithoutPerformedByInput = {
@@ -711,9 +760,11 @@ export type TreatmentSessionUncheckedCreateWithoutPerformedByInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionCreateOrConnectWithoutPerformedByInput = {
@@ -754,6 +805,7 @@ export type TreatmentSessionScalarWhereInput = {
   patientPhone?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   notes?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   totalFee?: Prisma.DecimalFilter<"TreatmentSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"TreatmentSession"> | $Enums.PaymentStatus
   performedById?: Prisma.StringNullableFilter<"TreatmentSession"> | string | null
   completedAt?: Prisma.DateTimeFilter<"TreatmentSession"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"TreatmentSession"> | Date | string
@@ -765,12 +817,14 @@ export type TreatmentSessionCreateWithoutTreatmentInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
   customer?: Prisma.CustomerCreateNestedOneWithoutTreatmentSessionsInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutTreatmentSessionInput
   performedBy?: Prisma.UserCreateNestedOneWithoutTreatmentsInput
   usages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionUncheckedCreateWithoutTreatmentInput = {
@@ -781,10 +835,12 @@ export type TreatmentSessionUncheckedCreateWithoutTreatmentInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionCreateOrConnectWithoutTreatmentInput = {
@@ -819,12 +875,14 @@ export type TreatmentSessionCreateWithoutCustomerInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
   treatment: Prisma.TreatmentCreateNestedOneWithoutSessionsInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutTreatmentSessionInput
   performedBy?: Prisma.UserCreateNestedOneWithoutTreatmentsInput
   usages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionUncheckedCreateWithoutCustomerInput = {
@@ -835,10 +893,12 @@ export type TreatmentSessionUncheckedCreateWithoutCustomerInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionCreateOrConnectWithoutCustomerInput = {
@@ -873,12 +933,14 @@ export type TreatmentSessionCreateWithoutAppointmentInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
   treatment: Prisma.TreatmentCreateNestedOneWithoutSessionsInput
   customer?: Prisma.CustomerCreateNestedOneWithoutTreatmentSessionsInput
   performedBy?: Prisma.UserCreateNestedOneWithoutTreatmentsInput
   usages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionUncheckedCreateWithoutAppointmentInput = {
@@ -889,10 +951,12 @@ export type TreatmentSessionUncheckedCreateWithoutAppointmentInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutSessionInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionCreateOrConnectWithoutAppointmentInput = {
@@ -917,12 +981,14 @@ export type TreatmentSessionUpdateWithoutAppointmentInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   treatment?: Prisma.TreatmentUpdateOneRequiredWithoutSessionsNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutTreatmentSessionsNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutTreatmentsNestedInput
   usages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateWithoutAppointmentInput = {
@@ -933,6 +999,88 @@ export type TreatmentSessionUncheckedUpdateWithoutAppointmentInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type TreatmentSessionCreateWithoutPaymentsInput = {
+  id?: string
+  patientName: string
+  patientPhone?: string | null
+  notes?: string | null
+  totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
+  completedAt?: Date | string
+  createdAt?: Date | string
+  treatment: Prisma.TreatmentCreateNestedOneWithoutSessionsInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutTreatmentSessionsInput
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutTreatmentSessionInput
+  performedBy?: Prisma.UserCreateNestedOneWithoutTreatmentsInput
+  usages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutSessionInput
+}
+
+export type TreatmentSessionUncheckedCreateWithoutPaymentsInput = {
+  id?: string
+  treatmentId: string
+  customerId?: string | null
+  appointmentId?: string | null
+  patientName: string
+  patientPhone?: string | null
+  notes?: string | null
+  totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
+  performedById?: string | null
+  completedAt?: Date | string
+  createdAt?: Date | string
+  usages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type TreatmentSessionCreateOrConnectWithoutPaymentsInput = {
+  where: Prisma.TreatmentSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TreatmentSessionCreateWithoutPaymentsInput, Prisma.TreatmentSessionUncheckedCreateWithoutPaymentsInput>
+}
+
+export type TreatmentSessionUpsertWithoutPaymentsInput = {
+  update: Prisma.XOR<Prisma.TreatmentSessionUpdateWithoutPaymentsInput, Prisma.TreatmentSessionUncheckedUpdateWithoutPaymentsInput>
+  create: Prisma.XOR<Prisma.TreatmentSessionCreateWithoutPaymentsInput, Prisma.TreatmentSessionUncheckedCreateWithoutPaymentsInput>
+  where?: Prisma.TreatmentSessionWhereInput
+}
+
+export type TreatmentSessionUpdateToOneWithWhereWithoutPaymentsInput = {
+  where?: Prisma.TreatmentSessionWhereInput
+  data: Prisma.XOR<Prisma.TreatmentSessionUpdateWithoutPaymentsInput, Prisma.TreatmentSessionUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type TreatmentSessionUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientName?: Prisma.StringFieldUpdateOperationsInput | string
+  patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  treatment?: Prisma.TreatmentUpdateOneRequiredWithoutSessionsNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutTreatmentSessionsNestedInput
+  appointment?: Prisma.AppointmentUpdateOneWithoutTreatmentSessionNestedInput
+  performedBy?: Prisma.UserUpdateOneWithoutTreatmentsNestedInput
+  usages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutSessionNestedInput
+}
+
+export type TreatmentSessionUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  treatmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientName?: Prisma.StringFieldUpdateOperationsInput | string
+  patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -945,12 +1093,14 @@ export type TreatmentSessionCreateWithoutUsagesInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
   treatment: Prisma.TreatmentCreateNestedOneWithoutSessionsInput
   customer?: Prisma.CustomerCreateNestedOneWithoutTreatmentSessionsInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutTreatmentSessionInput
   performedBy?: Prisma.UserCreateNestedOneWithoutTreatmentsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionUncheckedCreateWithoutUsagesInput = {
@@ -962,9 +1112,11 @@ export type TreatmentSessionUncheckedCreateWithoutUsagesInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type TreatmentSessionCreateOrConnectWithoutUsagesInput = {
@@ -989,12 +1141,14 @@ export type TreatmentSessionUpdateWithoutUsagesInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   treatment?: Prisma.TreatmentUpdateOneRequiredWithoutSessionsNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutTreatmentSessionsNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutTreatmentSessionNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutTreatmentsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateWithoutUsagesInput = {
@@ -1006,9 +1160,11 @@ export type TreatmentSessionUncheckedUpdateWithoutUsagesInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionCreateManyPerformedByInput = {
@@ -1020,6 +1176,7 @@ export type TreatmentSessionCreateManyPerformedByInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   completedAt?: Date | string
   createdAt?: Date | string
 }
@@ -1030,12 +1187,14 @@ export type TreatmentSessionUpdateWithoutPerformedByInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   treatment?: Prisma.TreatmentUpdateOneRequiredWithoutSessionsNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutTreatmentSessionsNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutTreatmentSessionNestedInput
   usages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateWithoutPerformedByInput = {
@@ -1047,9 +1206,11 @@ export type TreatmentSessionUncheckedUpdateWithoutPerformedByInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateManyWithoutPerformedByInput = {
@@ -1061,6 +1222,7 @@ export type TreatmentSessionUncheckedUpdateManyWithoutPerformedByInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1073,6 +1235,7 @@ export type TreatmentSessionCreateManyTreatmentInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
@@ -1084,12 +1247,14 @@ export type TreatmentSessionUpdateWithoutTreatmentInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneWithoutTreatmentSessionsNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutTreatmentSessionNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutTreatmentsNestedInput
   usages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateWithoutTreatmentInput = {
@@ -1100,10 +1265,12 @@ export type TreatmentSessionUncheckedUpdateWithoutTreatmentInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateManyWithoutTreatmentInput = {
@@ -1114,6 +1281,7 @@ export type TreatmentSessionUncheckedUpdateManyWithoutTreatmentInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1127,6 +1295,7 @@ export type TreatmentSessionCreateManyCustomerInput = {
   patientPhone?: string | null
   notes?: string | null
   totalFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: $Enums.PaymentStatus
   performedById?: string | null
   completedAt?: Date | string
   createdAt?: Date | string
@@ -1138,12 +1307,14 @@ export type TreatmentSessionUpdateWithoutCustomerInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   treatment?: Prisma.TreatmentUpdateOneRequiredWithoutSessionsNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutTreatmentSessionNestedInput
   performedBy?: Prisma.UserUpdateOneWithoutTreatmentsNestedInput
   usages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateWithoutCustomerInput = {
@@ -1154,10 +1325,12 @@ export type TreatmentSessionUncheckedUpdateWithoutCustomerInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutSessionNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type TreatmentSessionUncheckedUpdateManyWithoutCustomerInput = {
@@ -1168,6 +1341,7 @@ export type TreatmentSessionUncheckedUpdateManyWithoutCustomerInput = {
   patientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   performedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1180,10 +1354,12 @@ export type TreatmentSessionUncheckedUpdateManyWithoutCustomerInput = {
 
 export type TreatmentSessionCountOutputType = {
   usages: number
+  payments: number
 }
 
 export type TreatmentSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usages?: boolean | TreatmentSessionCountOutputTypeCountUsagesArgs
+  payments?: boolean | TreatmentSessionCountOutputTypeCountPaymentsArgs
 }
 
 /**
@@ -1203,6 +1379,13 @@ export type TreatmentSessionCountOutputTypeCountUsagesArgs<ExtArgs extends runti
   where?: Prisma.TreatmentConsumptionItemWhereInput
 }
 
+/**
+ * TreatmentSessionCountOutputType without action
+ */
+export type TreatmentSessionCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
+
 
 export type TreatmentSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1213,6 +1396,7 @@ export type TreatmentSessionSelect<ExtArgs extends runtime.Types.Extensions.Inte
   patientPhone?: boolean
   notes?: boolean
   totalFee?: boolean
+  paymentStatus?: boolean
   performedById?: boolean
   completedAt?: boolean
   createdAt?: boolean
@@ -1221,6 +1405,7 @@ export type TreatmentSessionSelect<ExtArgs extends runtime.Types.Extensions.Inte
   appointment?: boolean | Prisma.TreatmentSession$appointmentArgs<ExtArgs>
   performedBy?: boolean | Prisma.TreatmentSession$performedByArgs<ExtArgs>
   usages?: boolean | Prisma.TreatmentSession$usagesArgs<ExtArgs>
+  payments?: boolean | Prisma.TreatmentSession$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.TreatmentSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["treatmentSession"]>
 
@@ -1233,6 +1418,7 @@ export type TreatmentSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   patientPhone?: boolean
   notes?: boolean
   totalFee?: boolean
+  paymentStatus?: boolean
   performedById?: boolean
   completedAt?: boolean
   createdAt?: boolean
@@ -1251,6 +1437,7 @@ export type TreatmentSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   patientPhone?: boolean
   notes?: boolean
   totalFee?: boolean
+  paymentStatus?: boolean
   performedById?: boolean
   completedAt?: boolean
   createdAt?: boolean
@@ -1269,18 +1456,20 @@ export type TreatmentSessionSelectScalar = {
   patientPhone?: boolean
   notes?: boolean
   totalFee?: boolean
+  paymentStatus?: boolean
   performedById?: boolean
   completedAt?: boolean
   createdAt?: boolean
 }
 
-export type TreatmentSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "treatmentId" | "customerId" | "appointmentId" | "patientName" | "patientPhone" | "notes" | "totalFee" | "performedById" | "completedAt" | "createdAt", ExtArgs["result"]["treatmentSession"]>
+export type TreatmentSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "treatmentId" | "customerId" | "appointmentId" | "patientName" | "patientPhone" | "notes" | "totalFee" | "paymentStatus" | "performedById" | "completedAt" | "createdAt", ExtArgs["result"]["treatmentSession"]>
 export type TreatmentSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   treatment?: boolean | Prisma.TreatmentDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.TreatmentSession$customerArgs<ExtArgs>
   appointment?: boolean | Prisma.TreatmentSession$appointmentArgs<ExtArgs>
   performedBy?: boolean | Prisma.TreatmentSession$performedByArgs<ExtArgs>
   usages?: boolean | Prisma.TreatmentSession$usagesArgs<ExtArgs>
+  payments?: boolean | Prisma.TreatmentSession$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.TreatmentSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TreatmentSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1304,6 +1493,7 @@ export type $TreatmentSessionPayload<ExtArgs extends runtime.Types.Extensions.In
     appointment: Prisma.$AppointmentPayload<ExtArgs> | null
     performedBy: Prisma.$UserPayload<ExtArgs> | null
     usages: Prisma.$TreatmentConsumptionItemPayload<ExtArgs>[]
+    payments: Prisma.$PaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1314,6 +1504,7 @@ export type $TreatmentSessionPayload<ExtArgs extends runtime.Types.Extensions.In
     patientPhone: string | null
     notes: string | null
     totalFee: runtime.Decimal
+    paymentStatus: $Enums.PaymentStatus
     performedById: string | null
     completedAt: Date
     createdAt: Date
@@ -1716,6 +1907,7 @@ export interface Prisma__TreatmentSessionClient<T, Null = never, ExtArgs extends
   appointment<T extends Prisma.TreatmentSession$appointmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TreatmentSession$appointmentArgs<ExtArgs>>): Prisma.Prisma__AppointmentClient<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   performedBy<T extends Prisma.TreatmentSession$performedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TreatmentSession$performedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   usages<T extends Prisma.TreatmentSession$usagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TreatmentSession$usagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentConsumptionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payments<T extends Prisma.TreatmentSession$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TreatmentSession$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1753,6 +1945,7 @@ export interface TreatmentSessionFieldRefs {
   readonly patientPhone: Prisma.FieldRef<"TreatmentSession", 'String'>
   readonly notes: Prisma.FieldRef<"TreatmentSession", 'String'>
   readonly totalFee: Prisma.FieldRef<"TreatmentSession", 'Decimal'>
+  readonly paymentStatus: Prisma.FieldRef<"TreatmentSession", 'PaymentStatus'>
   readonly performedById: Prisma.FieldRef<"TreatmentSession", 'String'>
   readonly completedAt: Prisma.FieldRef<"TreatmentSession", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"TreatmentSession", 'DateTime'>
@@ -2235,6 +2428,30 @@ export type TreatmentSession$usagesArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.TreatmentConsumptionItemScalarFieldEnum | Prisma.TreatmentConsumptionItemScalarFieldEnum[]
+}
+
+/**
+ * TreatmentSession.payments
+ */
+export type TreatmentSession$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
 }
 
 /**

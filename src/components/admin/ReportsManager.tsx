@@ -4,8 +4,10 @@ import React, { useCallback, useState } from "react";
 import { Download, Printer, RotateCcw } from "lucide-react";
 import type { AdminSessionPayload } from "@/lib/admin/token";
 import type { InventoryReportsData } from "@/lib/admin/inventory-reports";
+import type { BusinessReportsData } from "@/lib/admin/business-reports";
 import { formatLkr } from "@/lib/admin/product-utils";
 import { AdminTopBar } from "./AdminTopBar";
+import { BusinessReportsPanel } from "./BusinessReportsPanel";
 
 interface FilterOption {
   id: string;
@@ -15,6 +17,7 @@ interface FilterOption {
 interface ReportsManagerProps {
   user: AdminSessionPayload;
   initialData: InventoryReportsData;
+  initialBusinessData: BusinessReportsData;
   categories: FilterOption[];
   products: Array<{ id: string; name: string; sku: string }>;
 }
@@ -74,9 +77,11 @@ function formatDate(iso: string | null): string {
 export function ReportsManager({
   user,
   initialData,
+  initialBusinessData,
   categories,
   products,
 }: ReportsManagerProps) {
+  const [section, setSection] = useState<"business" | "inventory">("business");
   const [data, setData] = useState<InventoryReportsData>(initialData);
   const [tab, setTab] = useState<ReportTab>("summary");
 
@@ -330,8 +335,50 @@ export function ReportsManager({
 
       <main className="flex-1 py-10 lg:py-14">
         <div className="mx-auto max-w-[1520px] px-6 lg:px-10">
-          {/* Header */}
-          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          {/* Top-Level Report Mode Switcher */}
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-warm pb-5 print:hidden">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSection("business")}
+                className={`cursor-pointer rounded-full px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
+                  section === "business"
+                    ? "bg-deep-brown text-cream"
+                    : "border border-border-warm bg-white text-charcoal hover:bg-beige"
+                }`}
+              >
+                Clinic Business Reports
+              </button>
+              <button
+                type="button"
+                onClick={() => setSection("inventory")}
+                className={`cursor-pointer rounded-full px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
+                  section === "inventory"
+                    ? "bg-deep-brown text-cream"
+                    : "border border-border-warm bg-white text-charcoal hover:bg-beige"
+                }`}
+              >
+                Inventory Reports
+              </button>
+            </div>
+          </div>
+
+          {section === "business" ? (
+            <div className="space-y-6">
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-taupe-dark">
+                  Clinic Operations · Financial &amp; Performance Analytics
+                </p>
+                <h1 className="mt-1 font-serif text-3xl font-light text-charcoal sm:text-4xl">
+                  Business Reports
+                </h1>
+              </div>
+              <BusinessReportsPanel initialData={initialBusinessData} />
+            </div>
+          ) : (
+            <>
+              {/* Header */}
+              <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-taupe-dark">
                 Inventory · Analytics &amp; Exports
@@ -982,6 +1029,8 @@ export function ReportsManager({
               )}
             </div>
           </div>
+            </>
+          )}
         </div>
       </main>
     </div>

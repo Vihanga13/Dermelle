@@ -97,6 +97,11 @@ export type Appointment = Prisma.AppointmentModel
  */
 export type TreatmentSession = Prisma.TreatmentSessionModel
 /**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
  * Model TreatmentConsumptionItem
  * 
  */

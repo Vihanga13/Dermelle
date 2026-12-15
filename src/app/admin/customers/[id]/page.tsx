@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Calendar, Lock, Mail, MapPin, Phone, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Calendar, Lock, Mail, MapPin, Phone, Receipt, ShoppingBag } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getAdminSession } from "@/lib/admin/session";
 import { formatLkr } from "@/lib/admin/product-utils";
+import { PAYMENT_METHOD_LABELS } from "@/lib/admin/payments";
 import { AdminTopBar } from "@/components/admin/AdminTopBar";
 
 interface CustomerDetailPageProps {
@@ -32,6 +33,18 @@ export default async function CustomerDetailPage({
         take: 20,
         include: {
           treatment: { select: { name: true } },
+        },
+      },
+      payments: {
+        orderBy: { paidAt: "desc" },
+        take: 25,
+        include: {
+          session: {
+            select: {
+              id: true,
+              treatment: { select: { name: true } },
+            },
+          },
         },
       },
       ...(canViewClinical
@@ -272,12 +285,70 @@ export default async function CustomerDetailPage({
             </div>
 
             <div className="rounded-2xl border border-border-warm bg-white p-6">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-taupe-dark">
+                  <Receipt className="h-3.5 w-3.5" strokeWidth={1.25} />
+                  Payment History &amp; Invoices
+                </div>
+                <Link
+                  href="/admin/payments"
+                  className="text-[10px] font-medium uppercase tracking-[0.12em] text-taupe-dark hover:text-charcoal"
+                >
+                  Open Billing →
+                </Link>
+              </div>
+              {customer.payments.length === 0 ? (
+                <p className="text-xs text-muted-ink">
+                  No payments recorded for this customer yet.
+                </p>
+              ) : (
+                <ul className="space-y-2.5 text-xs">
+                  {customer.payments.map((p) => (
+                    <li
+                      key={p.id}
+                      className="flex items-center justify-between border-b border-border-warm/60 pb-2 last:border-0 last:pb-0"
+                    >
+                      <div>
+                        <p className="font-medium text-charcoal">
+                          {p.session.treatment.name} ·{" "}
+                          <span className="text-muted-ink">
+                            {p.receiptNumber}
+                          </span>
+                        </p>
+                        <p className="text-muted-ink">
+                          {p.paidAt.toLocaleDateString("en-LK", {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                            timeZone: "Asia/Colombo",
+                          })}{" "}
+                          · {PAYMENT_METHOD_LABELS[p.method]}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-medium text-charcoal">
+                          {formatLkr(Number(p.amount))}
+                        </p>
+                        <Link
+                          href={`/admin/invoices/${p.sessionId}`}
+                          className="text-[10px] uppercase tracking-[0.1em] text-taupe-dark hover:text-charcoal"
+                        >
+                          Invoice
+                        </Link>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="rounded-2xl border border-border-warm bg-white p-6 md:col-span-2">
               <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-taupe-dark">
                 <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.25} />
                 Skincare Purchases &amp; Orders
               </div>
               <p className="text-xs text-muted-ink">
-                Product purchases and invoices will appear here once Sales &amp;
+                Product purchases and orders will appear here once Sales &amp;
                 Orders is connected.
               </p>
             </div>
