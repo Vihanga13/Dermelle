@@ -26,22 +26,31 @@ export default async function CustomerDetailPage({
 
   const customer = await prisma.customer.findUnique({
     where: { id },
-    include: canViewClinical
-      ? {
-          treatmentSessions: {
-            orderBy: { completedAt: "desc" },
-            include: {
-              treatment: { select: { id: true, name: true, category: true } },
-              performedBy: { select: { id: true, name: true } },
-              usages: {
-                include: {
-                  product: { select: { id: true, name: true, unit: true } },
+    include: {
+      appointments: {
+        orderBy: { startAt: "desc" },
+        take: 20,
+        include: {
+          treatment: { select: { name: true } },
+        },
+      },
+      ...(canViewClinical
+        ? {
+            treatmentSessions: {
+              orderBy: { completedAt: "desc" },
+              include: {
+                treatment: { select: { id: true, name: true, category: true } },
+                performedBy: { select: { id: true, name: true } },
+                usages: {
+                  include: {
+                    product: { select: { id: true, name: true, unit: true } },
+                  },
                 },
               },
             },
-          },
-        }
-      : undefined,
+          }
+        : {}),
+    },
   });
 
   if (!customer) {
@@ -50,7 +59,7 @@ export default async function CustomerDetailPage({
 
   const sessions =
     canViewClinical && "treatmentSessions" in customer
-      ? (customer.treatmentSessions as Array<{
+      ? (customer.treatmentSessions as unknown as Array<{
           id: string;
           completedAt: Date;
           totalFee: unknown;
@@ -219,14 +228,47 @@ export default async function CustomerDetailPage({
           {/* Upcoming Modules: Appointments & Skincare Orders */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-border-warm bg-white p-6">
-              <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-taupe-dark">
+              <div className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-taupe-dark">
                 <Calendar className="h-3.5 w-3.5" strokeWidth={1.25} />
                 Appointment History
               </div>
-              <p className="text-xs text-muted-ink">
-                Appointments will appear here once Appointment Management is
-                connected.
-              </p>
+              {customer.appointments.length === 0 ? (
+                <p className="text-xs text-muted-ink">
+                  No appointments scheduled for this customer yet.
+                </p>
+              ) : (
+                <ul className="space-y-2.5 text-xs">
+                  {customer.appointments.map((a) => (
+                    <li
+                      key={a.id}
+                      className="flex items-center justify-between border-b border-border-warm/60 pb-2 last:border-0 last:pb-0"
+                    >
+                      <div>
+                        <p className="font-medium text-charcoal">
+                          {a.treatment.name}
+                        </p>
+                        <p className="text-muted-ink">
+                          {a.startAt.toLocaleDateString("en-LK", {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                            timeZone: "Asia/Colombo",
+                          })}{" "}
+                          ·{" "}
+                          {a.startAt.toLocaleTimeString("en-LK", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            timeZone: "Asia/Colombo",
+                          })}
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-beige px-2.5 py-0.5 text-[10px] font-medium uppercase text-charcoal">
+                        {a.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <div className="rounded-2xl border border-border-warm bg-white p-6">

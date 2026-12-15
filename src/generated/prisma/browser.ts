@@ -63,6 +63,11 @@ export type TreatmentConsumable = Prisma.TreatmentConsumableModel
  */
 export type Customer = Prisma.CustomerModel
 /**
+ * Model Appointment
+ * 
+ */
+export type Appointment = Prisma.AppointmentModel
+/**
  * Model TreatmentSession
  * 
  */

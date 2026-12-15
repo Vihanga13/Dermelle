@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, ArrowLeft, Calendar, Clock } from "lucide-react";
 import { useBooking } from "@/context/BookingContext";
@@ -8,37 +8,53 @@ import { treatments } from "@/data/treatments";
 import { specialists } from "@/data/specialists";
 import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
 
-const AVAILABLE_DATES = [
-  "Mon, Dec 7",
-  "Tue, Dec 8",
-  "Wed, Dec 9",
-  "Thu, Dec 10",
-  "Fri, Dec 11",
-];
+interface SlotOption {
+  time: string;
+  label: string;
+  available: boolean;
+}
 
-const TIME_SLOTS = [
-  { time: "09:30 AM", booked: false },
-  { time: "11:00 AM", booked: true },
-  { time: "01:30 PM", booked: false },
-  { time: "03:00 PM", booked: false },
-  { time: "04:30 PM", booked: true },
-  { time: "05:30 PM", booked: false },
-];
+function getUpcomingDates(days = 7): { value: string; label: string }[] {
+  const result: { value: string; label: string }[] = [];
+  const base = new Date();
+  for (let i = 0; i < days; i++) {
+    const d = new Date(base.getTime() + i * 24 * 60 * 60 * 1000);
+    const value = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Colombo",
+    }).format(d);
+    const label = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Colombo",
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    }).format(d);
+    result.push({ value, label });
+  }
+  return result;
+}
 
 export function BookingModal() {
   const { isOpen, preselectedTreatmentId, closeBooking } = useBooking();
+  const availableDates = useMemo(() => getUpcomingDates(7), []);
 
   const [step, setStep] = useState(1);
   const [manualTreatmentId, setManualTreatmentId] = useState<string | null>(null);
   const [selectedSpecialistId, setSelectedSpecialistId] = useState<string>(
     "first-available"
   );
-  const [selectedDate, setSelectedDate] = useState<string>(AVAILABLE_DATES[0]);
-  const [selectedTime, setSelectedTime] = useState<string>("09:30 AM");
+  const [selectedDate, setSelectedDate] = useState<string>(
+    availableDates[0]?.value ?? ""
+  );
+  const [slots, setSlots] = useState<SlotOption[]>([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [slotsError, setSlotsError] = useState<string | null>(null);
+  const [selectedTime, setSelectedTime] = useState<string>("");
   const [clientName, setClientName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
   const [bookingRef, setBookingRef] = useState<string | null>(null);
 
   const selectedTreatmentId =
@@ -66,10 +82,89 @@ export function BookingModal() {
   const selectedSpecialist =
     specialists.find((s) => s.id === selectedSpecialistId)?.name ??
     "First Available Specialist";
+  const selectedDateLabel =
+    availableDates.find((d) => d.value === selectedDate)?.label ?? selectedDate;
+  const selectedTimeLabel =
+    slots.find((s) => s.time === selectedTime)?.label ?? selectedTime;
 
-  const handleConfirm = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!isOpen || !selectedDate) return;
+    let cancelled = false;
+    setSlotsLoading(true);
+    setSlotsError(null);
+
+    fetch(
+      `/api/bookings/slots?date=${encodeURIComponent(selectedDate)}&treatmentId=${encodeURIComponent(selectedTreatmentId)}`
+    )
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load slots");
+        return data;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        const nextSlots: SlotOption[] = data.slots ?? [];
+        setSlots(nextSlots);
+        setSelectedTime((prev) => {
+          const stillAvailable = nextSlots.some(
+            (s) => s.time === prev && s.available
+          );
+          if (stillAvailable) return prev;
+          return nextSlots.find((s) => s.available)?.time ?? "";
+        });
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setSlotsError(
+          err instanceof Error ? err.message : "Could not load available times."
+        );
+        setSlots([]);
+      })
+      .finally(() => {
+        if (!cancelled) setSlotsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, selectedDate, selectedTreatmentId]);
+
+  const handleConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
-    setBookingRef(`CON-${Math.floor(100000 + Math.random() * 900000)}`);
+    if (!selectedDate || !selectedTime) {
+      setBookingError("Please select an available date and time.");
+      return;
+    }
+
+    setSubmitting(true);
+    setBookingError(null);
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          treatmentId: selectedTreatmentId,
+          date: selectedDate,
+          time: selectedTime,
+          fullName: clientName,
+          phone: clientPhone,
+          email: clientEmail,
+          specialistName: selectedSpecialist,
+          notes,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setBookingError(data.error || "Unable to complete booking.");
+        return;
+      }
+      const refId: string = data.appointment?.id ?? "";
+      setBookingRef(`DRM-${refId.slice(-6).toUpperCase()}`);
+    } catch {
+      setBookingError("Network error while submitting your booking.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -164,11 +259,11 @@ export function BookingModal() {
                     <p className="text-muted-ink flex items-center gap-4 pt-1">
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="h-3.5 w-3.5 text-taupe" strokeWidth={1.25} />
-                        {selectedDate}
+                        {selectedDateLabel}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Clock className="h-3.5 w-3.5 text-taupe" strokeWidth={1.25} />
-                        {selectedTime}
+                        {selectedTimeLabel}
                       </span>
                     </p>
                   </div>
@@ -268,20 +363,20 @@ export function BookingModal() {
                           Select Date
                         </p>
                         <div className="flex flex-wrap gap-2">
-                          {AVAILABLE_DATES.map((date) => {
-                            const active = date === selectedDate;
+                          {availableDates.map((date) => {
+                            const active = date.value === selectedDate;
                             return (
                               <button
-                                key={date}
+                                key={date.value}
                                 type="button"
-                                onClick={() => setSelectedDate(date)}
+                                onClick={() => setSelectedDate(date.value)}
                                 className={`px-4 py-2.5 text-xs border transition-colors cursor-pointer ${
                                   active
                                     ? "bg-deep-brown text-cream border-deep-brown"
                                     : "bg-cream text-charcoal border-border-warm hover:border-taupe"
                                 }`}
                               >
-                                {date}
+                                {date.label}
                               </button>
                             );
                           })}
@@ -292,28 +387,42 @@ export function BookingModal() {
                         <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-3">
                           Select Time
                         </p>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                          {TIME_SLOTS.map(({ time, booked }) => {
-                            const active = time === selectedTime;
-                            return (
-                              <button
-                                key={time}
-                                type="button"
-                                disabled={booked}
-                                onClick={() => setSelectedTime(time)}
-                                className={`py-3 text-xs border transition-colors ${
-                                  booked
-                                    ? "bg-beige/50 text-muted-ink/40 border-border-warm cursor-not-allowed line-through"
-                                    : active
-                                      ? "bg-deep-brown text-cream border-deep-brown cursor-pointer"
-                                      : "bg-cream text-charcoal border-border-warm hover:border-taupe cursor-pointer"
-                                }`}
-                              >
-                                {time}
-                              </button>
-                            );
-                          })}
-                        </div>
+                        {slotsLoading ? (
+                          <p className="text-xs text-muted-ink py-4">
+                            Checking available appointment times...
+                          </p>
+                        ) : slotsError ? (
+                          <p className="text-xs text-red-700 py-2">
+                            {slotsError}
+                          </p>
+                        ) : slots.length === 0 ? (
+                          <p className="text-xs text-muted-ink py-4">
+                            No appointment slots available for this date.
+                          </p>
+                        ) : (
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            {slots.map(({ time, label, available }) => {
+                              const active = time === selectedTime;
+                              return (
+                                <button
+                                  key={time}
+                                  type="button"
+                                  disabled={!available}
+                                  onClick={() => setSelectedTime(time)}
+                                  className={`py-3 text-xs border transition-colors ${
+                                    !available
+                                      ? "bg-beige/50 text-muted-ink/40 border-border-warm cursor-not-allowed line-through"
+                                      : active
+                                        ? "bg-deep-brown text-cream border-deep-brown cursor-pointer"
+                                        : "bg-cream text-charcoal border-border-warm hover:border-taupe cursor-pointer"
+                                  }`}
+                                >
+                                  {label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}
@@ -330,9 +439,14 @@ export function BookingModal() {
                           {selectedTreatment.title} ({selectedTreatment.priceLabel})
                         </p>
                         <p className="text-muted-ink">
-                          {selectedSpecialist} · {selectedDate} at {selectedTime}
+                          {selectedSpecialist} · {selectedDateLabel} at {selectedTimeLabel}
                         </p>
                       </div>
+                      {bookingError && (
+                        <div className="border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
+                          {bookingError}
+                        </div>
+                      )}
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -414,8 +528,9 @@ export function BookingModal() {
                 {step < 4 ? (
                   <button
                     type="button"
+                    disabled={step === 3 && (!selectedTime || slotsLoading)}
                     onClick={() => setStep((s) => s + 1)}
-                    className="bg-deep-brown px-7 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-cream hover:bg-taupe-dark transition-colors cursor-pointer"
+                    className="bg-deep-brown px-7 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-cream hover:bg-taupe-dark transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Continue
                   </button>
@@ -423,9 +538,10 @@ export function BookingModal() {
                   <button
                     type="submit"
                     form="booking-details-form"
-                    className="bg-deep-brown px-7 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-cream hover:bg-taupe-dark transition-colors cursor-pointer"
+                    disabled={submitting}
+                    className="bg-deep-brown px-7 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-cream hover:bg-taupe-dark transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Confirm Reservation
+                    {submitting ? "Confirming..." : "Confirm Reservation"}
                   </button>
                 )}
               </div>

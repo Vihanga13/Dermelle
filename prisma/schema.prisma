@@ -27,6 +27,14 @@ enum MovementType {
   RETURN
 }
 
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
 model User {
   id           String          @id @default(cuid())
   email        String          @unique
@@ -149,6 +157,7 @@ model Treatment {
   updatedAt       DateTime              @updatedAt
   consumables     TreatmentConsumable[]
   sessions        TreatmentSession[]
+  appointments    Appointment[]
 }
 
 model TreatmentConsumable {
@@ -175,16 +184,41 @@ model Customer {
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
   treatmentSessions TreatmentSession[]
+  appointments      Appointment[]
 
   @@index([fullName])
   @@index([phone])
   @@index([isActive])
 }
 
+model Appointment {
+  id               String            @id @default(cuid())
+  customerId       String
+  treatmentId      String
+  specialistName   String?
+  startAt          DateTime
+  endAt            DateTime
+  status           AppointmentStatus @default(PENDING)
+  customerNotes    String?
+  adminNotes       String?
+  source           String            @default("ADMIN")
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  customer         Customer          @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  treatment        Treatment         @relation(fields: [treatmentId], references: [id], onDelete: Restrict)
+  treatmentSession TreatmentSession?
+
+  @@index([startAt, endAt])
+  @@index([status])
+  @@index([customerId])
+  @@index([treatmentId])
+}
+
 model TreatmentSession {
   id            String                     @id @default(cuid())
   treatmentId   String
   customerId    String?
+  appointmentId String?                    @unique
   patientName   String
   patientPhone  String?
   notes         String?
@@ -194,6 +228,7 @@ model TreatmentSession {
   createdAt     DateTime                   @default(now())
   treatment     Treatment                  @relation(fields: [treatmentId], references: [id], onDelete: Restrict)
   customer      Customer?                  @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  appointment   Appointment?               @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
   performedBy   User?                      @relation(fields: [performedById], references: [id], onDelete: SetNull)
   usages        TreatmentConsumptionItem[]
 
