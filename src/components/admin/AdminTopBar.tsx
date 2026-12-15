@@ -12,6 +12,7 @@ const adminNav = [
   { label: "Products", href: "/admin/products" },
   { label: "Stock", href: "/admin/stock" },
   { label: "Alerts", href: "/admin/alerts" },
+  { label: "Reports", href: "/admin/reports" },
 ];
 
 interface AdminTopBarProps {
