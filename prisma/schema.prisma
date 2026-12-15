@@ -163,9 +163,28 @@ model TreatmentConsumable {
   @@index([productId])
 }
 
+model Customer {
+  id                String             @id @default(cuid())
+  fullName          String
+  phone             String
+  email             String?            @unique
+  dateOfBirth       DateTime?
+  address           String?
+  notes             String?
+  isActive          Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  treatmentSessions TreatmentSession[]
+
+  @@index([fullName])
+  @@index([phone])
+  @@index([isActive])
+}
+
 model TreatmentSession {
   id            String                     @id @default(cuid())
   treatmentId   String
+  customerId    String?
   patientName   String
   patientPhone  String?
   notes         String?
@@ -174,10 +193,12 @@ model TreatmentSession {
   completedAt   DateTime                   @default(now())
   createdAt     DateTime                   @default(now())
   treatment     Treatment                  @relation(fields: [treatmentId], references: [id], onDelete: Restrict)
+  customer      Customer?                  @relation(fields: [customerId], references: [id], onDelete: SetNull)
   performedBy   User?                      @relation(fields: [performedById], references: [id], onDelete: SetNull)
   usages        TreatmentConsumptionItem[]
 
   @@index([treatmentId, completedAt])
+  @@index([customerId])
   @@index([performedById])
 }
 

@@ -59,6 +59,7 @@ export const ModelName = {
   StockMovement: 'StockMovement',
   Treatment: 'Treatment',
   TreatmentConsumable: 'TreatmentConsumable',
+  Customer: 'Customer',
   TreatmentSession: 'TreatmentSession',
   TreatmentConsumptionItem: 'TreatmentConsumptionItem'
 } as const
@@ -204,9 +205,26 @@ export const TreatmentConsumableScalarFieldEnum = {
 export type TreatmentConsumableScalarFieldEnum = (typeof TreatmentConsumableScalarFieldEnum)[keyof typeof TreatmentConsumableScalarFieldEnum]
 
 
+export const CustomerScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  dateOfBirth: 'dateOfBirth',
+  address: 'address',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
 export const TreatmentSessionScalarFieldEnum = {
   id: 'id',
   treatmentId: 'treatmentId',
+  customerId: 'customerId',
   patientName: 'patientName',
   patientPhone: 'patientPhone',
   notes: 'notes',

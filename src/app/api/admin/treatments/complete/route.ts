@@ -13,6 +13,10 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const treatmentId =
       typeof body?.treatmentId === "string" ? body.treatmentId.trim() : "";
+    const customerId =
+      typeof body?.customerId === "string" && body.customerId.trim()
+        ? body.customerId.trim()
+        : null;
     const patientName =
       typeof body?.patientName === "string" ? body.patientName.trim() : "";
     const patientPhone =
@@ -77,6 +81,7 @@ export async function POST(request: NextRequest) {
       const completedSession = await tx.treatmentSession.create({
         data: {
           treatmentId: treatment.id,
+          customerId,
           patientName,
           patientPhone,
           notes,
