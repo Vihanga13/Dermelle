@@ -316,6 +316,8 @@ export type ProductWhereInput = {
   supplier?: Prisma.XOR<Prisma.SupplierNullableScalarRelationFilter, Prisma.SupplierWhereInput> | null
   batches?: Prisma.StockBatchListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
+  treatmentTemplates?: Prisma.TreatmentConsumableListRelationFilter
+  treatmentUsages?: Prisma.TreatmentConsumptionItemListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
@@ -339,6 +341,8 @@ export type ProductOrderByWithRelationInput = {
   supplier?: Prisma.SupplierOrderByWithRelationInput
   batches?: Prisma.StockBatchOrderByRelationAggregateInput
   movements?: Prisma.StockMovementOrderByRelationAggregateInput
+  treatmentTemplates?: Prisma.TreatmentConsumableOrderByRelationAggregateInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -365,6 +369,8 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   supplier?: Prisma.XOR<Prisma.SupplierNullableScalarRelationFilter, Prisma.SupplierWhereInput> | null
   batches?: Prisma.StockBatchListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
+  treatmentTemplates?: Prisma.TreatmentConsumableListRelationFilter
+  treatmentUsages?: Prisma.TreatmentConsumptionItemListRelationFilter
 }, "id" | "sku" | "slug">
 
 export type ProductOrderByWithAggregationInput = {
@@ -432,6 +438,8 @@ export type ProductCreateInput = {
   supplier?: Prisma.SupplierCreateNestedOneWithoutProductsInput
   batches?: Prisma.StockBatchCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
@@ -453,6 +461,8 @@ export type ProductUncheckedCreateInput = {
   updatedAt?: Date | string
   batches?: Prisma.StockBatchUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -474,6 +484,8 @@ export type ProductUpdateInput = {
   supplier?: Prisma.SupplierUpdateOneWithoutProductsNestedInput
   batches?: Prisma.StockBatchUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
@@ -495,6 +507,8 @@ export type ProductUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   batches?: Prisma.StockBatchUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
@@ -768,6 +782,34 @@ export type ProductUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutMovementsInput, Prisma.ProductUpdateWithoutMovementsInput>, Prisma.ProductUncheckedUpdateWithoutMovementsInput>
 }
 
+export type ProductCreateNestedOneWithoutTreatmentTemplatesInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentTemplatesInput, Prisma.ProductUncheckedCreateWithoutTreatmentTemplatesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutTreatmentTemplatesInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutTreatmentTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentTemplatesInput, Prisma.ProductUncheckedCreateWithoutTreatmentTemplatesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutTreatmentTemplatesInput
+  upsert?: Prisma.ProductUpsertWithoutTreatmentTemplatesInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutTreatmentTemplatesInput, Prisma.ProductUpdateWithoutTreatmentTemplatesInput>, Prisma.ProductUncheckedUpdateWithoutTreatmentTemplatesInput>
+}
+
+export type ProductCreateNestedOneWithoutTreatmentUsagesInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentUsagesInput, Prisma.ProductUncheckedCreateWithoutTreatmentUsagesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutTreatmentUsagesInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutTreatmentUsagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentUsagesInput, Prisma.ProductUncheckedCreateWithoutTreatmentUsagesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutTreatmentUsagesInput
+  upsert?: Prisma.ProductUpsertWithoutTreatmentUsagesInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutTreatmentUsagesInput, Prisma.ProductUpdateWithoutTreatmentUsagesInput>, Prisma.ProductUncheckedUpdateWithoutTreatmentUsagesInput>
+}
+
 export type ProductCreateWithoutCategoryInput = {
   id?: string
   sku: string
@@ -786,6 +828,8 @@ export type ProductCreateWithoutCategoryInput = {
   supplier?: Prisma.SupplierCreateNestedOneWithoutProductsInput
   batches?: Prisma.StockBatchCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -806,6 +850,8 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   batches?: Prisma.StockBatchUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -874,6 +920,8 @@ export type ProductCreateWithoutSupplierInput = {
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   batches?: Prisma.StockBatchCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutSupplierInput = {
@@ -894,6 +942,8 @@ export type ProductUncheckedCreateWithoutSupplierInput = {
   updatedAt?: Date | string
   batches?: Prisma.StockBatchUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutSupplierInput = {
@@ -940,6 +990,8 @@ export type ProductCreateWithoutBatchesInput = {
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutProductsInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutBatchesInput = {
@@ -960,6 +1012,8 @@ export type ProductUncheckedCreateWithoutBatchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutBatchesInput = {
@@ -996,6 +1050,8 @@ export type ProductUpdateWithoutBatchesInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutProductsNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutBatchesInput = {
@@ -1016,6 +1072,8 @@ export type ProductUncheckedUpdateWithoutBatchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutMovementsInput = {
@@ -1036,6 +1094,8 @@ export type ProductCreateWithoutMovementsInput = {
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutProductsInput
   batches?: Prisma.StockBatchCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutMovementsInput = {
@@ -1056,6 +1116,8 @@ export type ProductUncheckedCreateWithoutMovementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   batches?: Prisma.StockBatchUncheckedCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutMovementsInput = {
@@ -1092,6 +1154,8 @@ export type ProductUpdateWithoutMovementsInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutProductsNestedInput
   batches?: Prisma.StockBatchUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutMovementsInput = {
@@ -1112,6 +1176,216 @@ export type ProductUncheckedUpdateWithoutMovementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   batches?: Prisma.StockBatchUncheckedUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutTreatmentTemplatesInput = {
+  id?: string
+  sku: string
+  name: string
+  slug: string
+  description?: string | null
+  type?: $Enums.ProductType
+  unit?: string
+  costPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: number
+  imageUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  supplier?: Prisma.SupplierCreateNestedOneWithoutProductsInput
+  batches?: Prisma.StockBatchCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutTreatmentTemplatesInput = {
+  id?: string
+  sku: string
+  name: string
+  slug: string
+  description?: string | null
+  type?: $Enums.ProductType
+  unit?: string
+  costPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: number
+  imageUrl?: string | null
+  isActive?: boolean
+  categoryId: string
+  supplierId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  batches?: Prisma.StockBatchUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutTreatmentTemplatesInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentTemplatesInput, Prisma.ProductUncheckedCreateWithoutTreatmentTemplatesInput>
+}
+
+export type ProductUpsertWithoutTreatmentTemplatesInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutTreatmentTemplatesInput, Prisma.ProductUncheckedUpdateWithoutTreatmentTemplatesInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentTemplatesInput, Prisma.ProductUncheckedCreateWithoutTreatmentTemplatesInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutTreatmentTemplatesInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutTreatmentTemplatesInput, Prisma.ProductUncheckedUpdateWithoutTreatmentTemplatesInput>
+}
+
+export type ProductUpdateWithoutTreatmentTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  costPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  supplier?: Prisma.SupplierUpdateOneWithoutProductsNestedInput
+  batches?: Prisma.StockBatchUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutTreatmentTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  costPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  batches?: Prisma.StockBatchUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutTreatmentUsagesInput = {
+  id?: string
+  sku: string
+  name: string
+  slug: string
+  description?: string | null
+  type?: $Enums.ProductType
+  unit?: string
+  costPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: number
+  imageUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  supplier?: Prisma.SupplierCreateNestedOneWithoutProductsInput
+  batches?: Prisma.StockBatchCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutTreatmentUsagesInput = {
+  id?: string
+  sku: string
+  name: string
+  slug: string
+  description?: string | null
+  type?: $Enums.ProductType
+  unit?: string
+  costPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: number
+  imageUrl?: string | null
+  isActive?: boolean
+  categoryId: string
+  supplierId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  batches?: Prisma.StockBatchUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutTreatmentUsagesInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentUsagesInput, Prisma.ProductUncheckedCreateWithoutTreatmentUsagesInput>
+}
+
+export type ProductUpsertWithoutTreatmentUsagesInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutTreatmentUsagesInput, Prisma.ProductUncheckedUpdateWithoutTreatmentUsagesInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutTreatmentUsagesInput, Prisma.ProductUncheckedCreateWithoutTreatmentUsagesInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutTreatmentUsagesInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutTreatmentUsagesInput, Prisma.ProductUncheckedUpdateWithoutTreatmentUsagesInput>
+}
+
+export type ProductUpdateWithoutTreatmentUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  costPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  supplier?: Prisma.SupplierUpdateOneWithoutProductsNestedInput
+  batches?: Prisma.StockBatchUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutTreatmentUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  costPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reorderLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  batches?: Prisma.StockBatchUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyCategoryInput = {
@@ -1150,6 +1424,8 @@ export type ProductUpdateWithoutCategoryInput = {
   supplier?: Prisma.SupplierUpdateOneWithoutProductsNestedInput
   batches?: Prisma.StockBatchUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -1170,6 +1446,8 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   batches?: Prisma.StockBatchUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -1226,6 +1504,8 @@ export type ProductUpdateWithoutSupplierInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   batches?: Prisma.StockBatchUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutSupplierInput = {
@@ -1246,6 +1526,8 @@ export type ProductUncheckedUpdateWithoutSupplierInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   batches?: Prisma.StockBatchUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  treatmentTemplates?: Prisma.TreatmentConsumableUncheckedUpdateManyWithoutProductNestedInput
+  treatmentUsages?: Prisma.TreatmentConsumptionItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutSupplierInput = {
@@ -1274,11 +1556,15 @@ export type ProductUncheckedUpdateManyWithoutSupplierInput = {
 export type ProductCountOutputType = {
   batches: number
   movements: number
+  treatmentTemplates: number
+  treatmentUsages: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   batches?: boolean | ProductCountOutputTypeCountBatchesArgs
   movements?: boolean | ProductCountOutputTypeCountMovementsArgs
+  treatmentTemplates?: boolean | ProductCountOutputTypeCountTreatmentTemplatesArgs
+  treatmentUsages?: boolean | ProductCountOutputTypeCountTreatmentUsagesArgs
 }
 
 /**
@@ -1305,6 +1591,20 @@ export type ProductCountOutputTypeCountMovementsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.StockMovementWhereInput
 }
 
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountTreatmentTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentConsumableWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountTreatmentUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TreatmentConsumptionItemWhereInput
+}
+
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1327,6 +1627,8 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   supplier?: boolean | Prisma.Product$supplierArgs<ExtArgs>
   batches?: boolean | Prisma.Product$batchesArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
+  treatmentTemplates?: boolean | Prisma.Product$treatmentTemplatesArgs<ExtArgs>
+  treatmentUsages?: boolean | Prisma.Product$treatmentUsagesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1397,6 +1699,8 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   supplier?: boolean | Prisma.Product$supplierArgs<ExtArgs>
   batches?: boolean | Prisma.Product$batchesArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
+  treatmentTemplates?: boolean | Prisma.Product$treatmentTemplatesArgs<ExtArgs>
+  treatmentUsages?: boolean | Prisma.Product$treatmentUsagesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1415,6 +1719,8 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     supplier: Prisma.$SupplierPayload<ExtArgs> | null
     batches: Prisma.$StockBatchPayload<ExtArgs>[]
     movements: Prisma.$StockMovementPayload<ExtArgs>[]
+    treatmentTemplates: Prisma.$TreatmentConsumablePayload<ExtArgs>[]
+    treatmentUsages: Prisma.$TreatmentConsumptionItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1831,6 +2137,8 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   supplier<T extends Prisma.Product$supplierArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$supplierArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   batches<T extends Prisma.Product$batchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$batchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.Product$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  treatmentTemplates<T extends Prisma.Product$treatmentTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$treatmentTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentConsumablePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  treatmentUsages<T extends Prisma.Product$treatmentUsagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$treatmentUsagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TreatmentConsumptionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2341,6 +2649,54 @@ export type Product$movementsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * Product.treatmentTemplates
+ */
+export type Product$treatmentTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TreatmentConsumable
+   */
+  select?: Prisma.TreatmentConsumableSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TreatmentConsumable
+   */
+  omit?: Prisma.TreatmentConsumableOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentConsumableInclude<ExtArgs> | null
+  where?: Prisma.TreatmentConsumableWhereInput
+  orderBy?: Prisma.TreatmentConsumableOrderByWithRelationInput | Prisma.TreatmentConsumableOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentConsumableWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentConsumableScalarFieldEnum | Prisma.TreatmentConsumableScalarFieldEnum[]
+}
+
+/**
+ * Product.treatmentUsages
+ */
+export type Product$treatmentUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TreatmentConsumptionItem
+   */
+  select?: Prisma.TreatmentConsumptionItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TreatmentConsumptionItem
+   */
+  omit?: Prisma.TreatmentConsumptionItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TreatmentConsumptionItemInclude<ExtArgs> | null
+  where?: Prisma.TreatmentConsumptionItemWhereInput
+  orderBy?: Prisma.TreatmentConsumptionItemOrderByWithRelationInput | Prisma.TreatmentConsumptionItemOrderByWithRelationInput[]
+  cursor?: Prisma.TreatmentConsumptionItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TreatmentConsumptionItemScalarFieldEnum | Prisma.TreatmentConsumptionItemScalarFieldEnum[]
 }
 
 /**

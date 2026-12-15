@@ -47,3 +47,23 @@ export type StockBatch = Prisma.StockBatchModel
  * 
  */
 export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model Treatment
+ * 
+ */
+export type Treatment = Prisma.TreatmentModel
+/**
+ * Model TreatmentConsumable
+ * 
+ */
+export type TreatmentConsumable = Prisma.TreatmentConsumableModel
+/**
+ * Model TreatmentSession
+ * 
+ */
+export type TreatmentSession = Prisma.TreatmentSessionModel
+/**
+ * Model TreatmentConsumptionItem
+ * 
+ */
+export type TreatmentConsumptionItem = Prisma.TreatmentConsumptionItemModel

@@ -34,9 +34,10 @@ model User {
   passwordHash String
   role         UserRole        @default(ADMIN)
   isActive     Boolean         @default(true)
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @updatedAt
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
   movements    StockMovement[]
+  treatments   TreatmentSession[]
 }
 
 model Category {
@@ -83,8 +84,10 @@ model Product {
   updatedAt    DateTime        @updatedAt
   category     Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   supplier     Supplier?       @relation(fields: [supplierId], references: [id], onDelete: SetNull)
-  batches      StockBatch[]
-  movements    StockMovement[]
+  batches            StockBatch[]
+  movements          StockMovement[]
+  treatmentTemplates TreatmentConsumable[]
+  treatmentUsages    TreatmentConsumptionItem[]
 
   @@index([categoryId])
   @@index([supplierId])
@@ -131,4 +134,61 @@ model StockMovement {
   @@index([productId, createdAt])
   @@index([batchId])
   @@index([performedById])
+}
+
+model Treatment {
+  id              String                @id @default(cuid())
+  name            String
+  slug            String                @unique
+  category        String
+  durationMinutes Int                   @default(45)
+  price           Decimal               @db.Decimal(10, 2)
+  description     String?
+  isActive        Boolean               @default(true)
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  consumables     TreatmentConsumable[]
+  sessions        TreatmentSession[]
+}
+
+model TreatmentConsumable {
+  id          String    @id @default(cuid())
+  treatmentId String
+  productId   String
+  defaultQty  Int       @default(1)
+  treatment   Treatment @relation(fields: [treatmentId], references: [id], onDelete: Cascade)
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([treatmentId, productId])
+  @@index([productId])
+}
+
+model TreatmentSession {
+  id            String                     @id @default(cuid())
+  treatmentId   String
+  patientName   String
+  patientPhone  String?
+  notes         String?
+  totalFee      Decimal                    @db.Decimal(10, 2)
+  performedById String?
+  completedAt   DateTime                   @default(now())
+  createdAt     DateTime                   @default(now())
+  treatment     Treatment                  @relation(fields: [treatmentId], references: [id], onDelete: Restrict)
+  performedBy   User?                      @relation(fields: [performedById], references: [id], onDelete: SetNull)
+  usages        TreatmentConsumptionItem[]
+
+  @@index([treatmentId, completedAt])
+  @@index([performedById])
+}
+
+model TreatmentConsumptionItem {
+  id        String           @id @default(cuid())
+  sessionId String
+  productId String
+  quantity  Int
+  session   TreatmentSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  product   Product          @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([sessionId])
+  @@index([productId])
 }

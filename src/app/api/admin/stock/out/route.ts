@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAdminSession } from "@/lib/admin/session";
+import { allocateFefoStockOut } from "@/lib/admin/fefo-stock-out";
 
 const REASON_LABELS: Record<string, string> = {
   RETAIL_SALE: "Retail sale",
@@ -9,13 +10,6 @@ const REASON_LABELS: Record<string, string> = {
   INTERNAL_USE: "Internal use",
   OTHER: "Other",
 };
-
-interface LockedBatchRow {
-  id: string;
-  batchNumber: string;
-  remainingQty: number;
-  expiresAt: Date | null;
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -76,84 +70,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Product not found." }, { status: 404 });
     }
 
-    const result = await prisma.$transaction(async (tx) => {
-      // Row-level FOR UPDATE lock in FEFO order; exclude expired batches
-      const batches = await tx.$queryRaw<LockedBatchRow[]>`
-        SELECT id, "batchNumber", "remainingQty", "expiresAt"
-        FROM "StockBatch"
-        WHERE "productId" = ${productId}
-          AND "remainingQty" > 0
-          AND ("expiresAt" IS NULL OR "expiresAt" >= NOW())
-        ORDER BY "expiresAt" ASC NULLS LAST, "receivedAt" ASC, "createdAt" ASC
-        FOR UPDATE
-      `;
-
-      const totalAvailable = batches.reduce(
-        (sum, b) => sum + Number(b.remainingQty),
-        0
-      );
-
-      if (totalAvailable < quantity) {
-        throw new Error(
-          `INSUFFICIENT_STOCK:${totalAvailable}:${product.name}`
-        );
-      }
-
-      let remainingToIssue = quantity;
-      const allocations: Array<{
-        batchId: string;
-        batchNumber: string;
-        quantity: number;
-        expiresAt: Date | null;
-      }> = [];
-
-      for (const batch of batches) {
-        if (remainingToIssue <= 0) break;
-        const availableInBatch = Number(batch.remainingQty);
-        const take = Math.min(remainingToIssue, availableInBatch);
-        if (take <= 0) continue;
-
-        const updated = await tx.stockBatch.updateMany({
-          where: {
-            id: batch.id,
-            remainingQty: { gte: take },
-          },
-          data: {
-            remainingQty: { decrement: take },
-          },
-        });
-
-        if (updated.count !== 1) {
-          throw new Error("CONCURRENCY_CONFLICT");
-        }
-
-        await tx.stockMovement.create({
-          data: {
-            type: "STOCK_OUT",
-            quantity: take,
-            reason,
-            reference,
-            productId,
-            batchId: batch.id,
-            performedById: session.sub,
-          },
-        });
-
-        allocations.push({
-          batchId: batch.id,
-          batchNumber: batch.batchNumber,
-          quantity: take,
-          expiresAt: batch.expiresAt,
-        });
-
-        remainingToIssue -= take;
-      }
-
-      return {
-        allocations,
-        remainingStock: totalAvailable - quantity,
-      };
-    });
+    const result = await prisma.$transaction((tx) =>
+      allocateFefoStockOut(tx, {
+        productId,
+        productName: product.name,
+        quantity,
+        reason,
+        reference,
+        performedById: session.sub,
+      })
+    );
 
     return NextResponse.json(result, { status: 201 });
   } catch (error) {

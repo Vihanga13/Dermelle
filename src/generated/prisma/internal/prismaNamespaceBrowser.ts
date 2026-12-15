@@ -56,7 +56,11 @@ export const ModelName = {
   Supplier: 'Supplier',
   Product: 'Product',
   StockBatch: 'StockBatch',
-  StockMovement: 'StockMovement'
+  StockMovement: 'StockMovement',
+  Treatment: 'Treatment',
+  TreatmentConsumable: 'TreatmentConsumable',
+  TreatmentSession: 'TreatmentSession',
+  TreatmentConsumptionItem: 'TreatmentConsumptionItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -172,6 +176,57 @@ export const StockMovementScalarFieldEnum = {
 } as const
 
 export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const TreatmentScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  category: 'category',
+  durationMinutes: 'durationMinutes',
+  price: 'price',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentScalarFieldEnum = (typeof TreatmentScalarFieldEnum)[keyof typeof TreatmentScalarFieldEnum]
+
+
+export const TreatmentConsumableScalarFieldEnum = {
+  id: 'id',
+  treatmentId: 'treatmentId',
+  productId: 'productId',
+  defaultQty: 'defaultQty'
+} as const
+
+export type TreatmentConsumableScalarFieldEnum = (typeof TreatmentConsumableScalarFieldEnum)[keyof typeof TreatmentConsumableScalarFieldEnum]
+
+
+export const TreatmentSessionScalarFieldEnum = {
+  id: 'id',
+  treatmentId: 'treatmentId',
+  patientName: 'patientName',
+  patientPhone: 'patientPhone',
+  notes: 'notes',
+  totalFee: 'totalFee',
+  performedById: 'performedById',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TreatmentSessionScalarFieldEnum = (typeof TreatmentSessionScalarFieldEnum)[keyof typeof TreatmentSessionScalarFieldEnum]
+
+
+export const TreatmentConsumptionItemScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  productId: 'productId',
+  quantity: 'quantity'
+} as const
+
+export type TreatmentConsumptionItemScalarFieldEnum = (typeof TreatmentConsumptionItemScalarFieldEnum)[keyof typeof TreatmentConsumptionItemScalarFieldEnum]
 
 
 export const SortOrder = {

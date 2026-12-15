@@ -402,7 +402,11 @@ export const ModelName = {
   Supplier: 'Supplier',
   Product: 'Product',
   StockBatch: 'StockBatch',
-  StockMovement: 'StockMovement'
+  StockMovement: 'StockMovement',
+  Treatment: 'Treatment',
+  TreatmentConsumable: 'TreatmentConsumable',
+  TreatmentSession: 'TreatmentSession',
+  TreatmentConsumptionItem: 'TreatmentConsumptionItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "category" | "supplier" | "product" | "stockBatch" | "stockMovement"
+    modelProps: "user" | "category" | "supplier" | "product" | "stockBatch" | "stockMovement" | "treatment" | "treatmentConsumable" | "treatmentSession" | "treatmentConsumptionItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +870,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Treatment: {
+      payload: Prisma.$TreatmentPayload<ExtArgs>
+      fields: Prisma.TreatmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TreatmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>[]
+        }
+        delete: {
+          args: Prisma.TreatmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        update: {
+          args: Prisma.TreatmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TreatmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.TreatmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatment>
+        }
+        groupBy: {
+          args: Prisma.TreatmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentConsumable: {
+      payload: Prisma.$TreatmentConsumablePayload<ExtArgs>
+      fields: Prisma.TreatmentConsumableFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentConsumableFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentConsumableFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentConsumableFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentConsumableFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentConsumableFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentConsumableCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentConsumableCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TreatmentConsumableCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>[]
+        }
+        delete: {
+          args: Prisma.TreatmentConsumableDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>
+        }
+        update: {
+          args: Prisma.TreatmentConsumableUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentConsumableDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentConsumableUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TreatmentConsumableUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>[]
+        }
+        upsert: {
+          args: Prisma.TreatmentConsumableUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumablePayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentConsumableAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentConsumable>
+        }
+        groupBy: {
+          args: Prisma.TreatmentConsumableGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentConsumableGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentConsumableCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentConsumableCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentSession: {
+      payload: Prisma.$TreatmentSessionPayload<ExtArgs>
+      fields: Prisma.TreatmentSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TreatmentSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.TreatmentSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>
+        }
+        update: {
+          args: Prisma.TreatmentSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TreatmentSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.TreatmentSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentSession>
+        }
+        groupBy: {
+          args: Prisma.TreatmentSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    TreatmentConsumptionItem: {
+      payload: Prisma.$TreatmentConsumptionItemPayload<ExtArgs>
+      fields: Prisma.TreatmentConsumptionItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TreatmentConsumptionItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TreatmentConsumptionItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>
+        }
+        findFirst: {
+          args: Prisma.TreatmentConsumptionItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TreatmentConsumptionItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>
+        }
+        findMany: {
+          args: Prisma.TreatmentConsumptionItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>[]
+        }
+        create: {
+          args: Prisma.TreatmentConsumptionItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>
+        }
+        createMany: {
+          args: Prisma.TreatmentConsumptionItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TreatmentConsumptionItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>[]
+        }
+        delete: {
+          args: Prisma.TreatmentConsumptionItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>
+        }
+        update: {
+          args: Prisma.TreatmentConsumptionItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.TreatmentConsumptionItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TreatmentConsumptionItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TreatmentConsumptionItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.TreatmentConsumptionItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TreatmentConsumptionItemPayload>
+        }
+        aggregate: {
+          args: Prisma.TreatmentConsumptionItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTreatmentConsumptionItem>
+        }
+        groupBy: {
+          args: Prisma.TreatmentConsumptionItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentConsumptionItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TreatmentConsumptionItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TreatmentConsumptionItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1002,6 +1302,57 @@ export const StockMovementScalarFieldEnum = {
 } as const
 
 export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const TreatmentScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  category: 'category',
+  durationMinutes: 'durationMinutes',
+  price: 'price',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TreatmentScalarFieldEnum = (typeof TreatmentScalarFieldEnum)[keyof typeof TreatmentScalarFieldEnum]
+
+
+export const TreatmentConsumableScalarFieldEnum = {
+  id: 'id',
+  treatmentId: 'treatmentId',
+  productId: 'productId',
+  defaultQty: 'defaultQty'
+} as const
+
+export type TreatmentConsumableScalarFieldEnum = (typeof TreatmentConsumableScalarFieldEnum)[keyof typeof TreatmentConsumableScalarFieldEnum]
+
+
+export const TreatmentSessionScalarFieldEnum = {
+  id: 'id',
+  treatmentId: 'treatmentId',
+  patientName: 'patientName',
+  patientPhone: 'patientPhone',
+  notes: 'notes',
+  totalFee: 'totalFee',
+  performedById: 'performedById',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TreatmentSessionScalarFieldEnum = (typeof TreatmentSessionScalarFieldEnum)[keyof typeof TreatmentSessionScalarFieldEnum]
+
+
+export const TreatmentConsumptionItemScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  productId: 'productId',
+  quantity: 'quantity'
+} as const
+
+export type TreatmentConsumptionItemScalarFieldEnum = (typeof TreatmentConsumptionItemScalarFieldEnum)[keyof typeof TreatmentConsumptionItemScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1309,6 +1660,10 @@ export type GlobalOmitConfig = {
   product?: Prisma.ProductOmit
   stockBatch?: Prisma.StockBatchOmit
   stockMovement?: Prisma.StockMovementOmit
+  treatment?: Prisma.TreatmentOmit
+  treatmentConsumable?: Prisma.TreatmentConsumableOmit
+  treatmentSession?: Prisma.TreatmentSessionOmit
+  treatmentConsumptionItem?: Prisma.TreatmentConsumptionItemOmit
 }
 
 /* Types for Logging */

@@ -11,6 +11,7 @@ const adminNav = [
   { label: "Overview", href: "/admin" },
   { label: "Products", href: "/admin/products" },
   { label: "Stock", href: "/admin/stock" },
+  { label: "Treatments", href: "/admin/treatments" },
   { label: "Alerts", href: "/admin/alerts" },
   { label: "Reports", href: "/admin/reports" },
 ];
