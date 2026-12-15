@@ -21,26 +21,54 @@ export async function GET(request: NextRequest) {
         }
       : {};
 
-    const [batches, movements] = await Promise.all([
-      prisma.stockBatch.findMany({
-        where: batchWhere,
-        orderBy: [{ expiresAt: "asc" }, { receivedAt: "desc" }],
-        take: 50,
-        include: {
-          product: { select: { id: true, name: true, sku: true, unit: true } },
-          supplier: { select: { id: true, name: true } },
-        },
-      }),
-      prisma.stockMovement.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 50,
-        include: {
-          product: { select: { id: true, name: true, sku: true, unit: true } },
-          batch: { select: { id: true, batchNumber: true } },
-          performedBy: { select: { id: true, name: true, email: true } },
-        },
-      }),
-    ]);
+    const now = new Date();
+    const [batches, movements, usableGrouped, expiredGrouped] =
+      await Promise.all([
+        prisma.stockBatch.findMany({
+          where: batchWhere,
+          orderBy: [{ expiresAt: "asc" }, { receivedAt: "desc" }],
+          take: 50,
+          include: {
+            product: { select: { id: true, name: true, sku: true, unit: true } },
+            supplier: { select: { id: true, name: true } },
+          },
+        }),
+        prisma.stockMovement.findMany({
+          orderBy: { createdAt: "desc" },
+          take: 50,
+          include: {
+            product: { select: { id: true, name: true, sku: true, unit: true } },
+            batch: { select: { id: true, batchNumber: true } },
+            performedBy: { select: { id: true, name: true, email: true } },
+          },
+        }),
+        prisma.stockBatch.groupBy({
+          by: ["productId"],
+          where: {
+            remainingQty: { gt: 0 },
+            OR: [{ expiresAt: null }, { expiresAt: { gte: now } }],
+          },
+          _sum: { remainingQty: true },
+        }),
+        prisma.stockBatch.groupBy({
+          by: ["productId"],
+          where: {
+            remainingQty: { gt: 0 },
+            expiresAt: { lt: now },
+          },
+          _sum: { remainingQty: true },
+        }),
+      ]);
+
+    const productStocks: Record<string, number> = {};
+    for (const row of usableGrouped) {
+      productStocks[row.productId] = row._sum.remainingQty ?? 0;
+    }
+
+    const expiredStocks: Record<string, number> = {};
+    for (const row of expiredGrouped) {
+      expiredStocks[row.productId] = row._sum.remainingQty ?? 0;
+    }
 
     return NextResponse.json({
       batches: batches.map((b) => ({
@@ -48,6 +76,8 @@ export async function GET(request: NextRequest) {
         unitCost: Number(b.unitCost),
       })),
       movements,
+      productStocks,
+      expiredStocks,
     });
   } catch (error) {
     console.error("Failed to fetch stock overview:", error);

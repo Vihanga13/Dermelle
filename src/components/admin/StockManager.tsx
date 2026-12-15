@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { ArrowDownToLine, Boxes, History, Search } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  Boxes,
+  History,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 import type { AdminSessionPayload } from "@/lib/admin/token";
 import { formatLkr } from "@/lib/admin/product-utils";
 import { AdminTopBar } from "./AdminTopBar";
@@ -10,9 +17,12 @@ import {
   StockProductOption,
   StockSupplierOption,
 } from "./StockInModal";
+import { StockOutModal } from "./StockOutModal";
+import { StockAdjustModal } from "./StockAdjustModal";
 
 interface BatchRow {
   id: string;
+  productId: string;
   batchNumber: string;
   initialQty: number;
   remainingQty: number;
@@ -60,9 +70,15 @@ export function StockManager({
   const [q, setQ] = useState("");
   const [batches, setBatches] = useState<BatchRow[]>([]);
   const [movements, setMovements] = useState<MovementRow[]>([]);
+  const [productStocks, setProductStocks] = useState<Record<string, number>>(
+    {}
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [stockInOpen, setStockInOpen] = useState(false);
+  const [stockOutOpen, setStockOutOpen] = useState(false);
+  const [adjustBatchId, setAdjustBatchId] = useState<string | null>(null);
+  const [adjustOpen, setAdjustOpen] = useState(false);
 
   const loadStock = useCallback(async () => {
     setLoading(true);
@@ -77,6 +93,7 @@ export function StockManager({
       } else {
         setBatches(data.batches ?? []);
         setMovements(data.movements ?? []);
+        setProductStocks(data.productStocks ?? {});
       }
     } catch {
       setError("Network error loading stock data.");
@@ -109,15 +126,38 @@ export function StockManager({
               </h1>
             </div>
 
-            <button
-              type="button"
-              disabled={products.length === 0}
-              onClick={() => setStockInOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-2 self-start rounded-full bg-deep-brown px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-taupe-dark disabled:cursor-not-allowed disabled:opacity-50 sm:self-auto"
-            >
-              <ArrowDownToLine className="h-4 w-4" strokeWidth={1.5} />
-              Stock In
-            </button>
+            <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+              <button
+                type="button"
+                disabled={batches.length === 0}
+                onClick={() => {
+                  setAdjustBatchId(null);
+                  setAdjustOpen(true);
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-warm bg-white px-5 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal transition-colors hover:bg-beige disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} />
+                Adjust
+              </button>
+              <button
+                type="button"
+                disabled={products.length === 0}
+                onClick={() => setStockOutOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-warm bg-white px-5 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal transition-colors hover:bg-beige disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ArrowUpFromLine className="h-4 w-4" strokeWidth={1.5} />
+                Stock Out
+              </button>
+              <button
+                type="button"
+                disabled={products.length === 0}
+                onClick={() => setStockInOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-deep-brown px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-taupe-dark disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ArrowDownToLine className="h-4 w-4" strokeWidth={1.5} />
+                Stock In
+              </button>
+            </div>
           </div>
 
           {products.length === 0 && (
@@ -191,13 +231,14 @@ export function StockManager({
                       <th className="px-5 py-3.5 text-right">Unit Cost</th>
                       <th className="px-5 py-3.5">Expiry Date</th>
                       <th className="px-5 py-3.5">Received</th>
+                      <th className="px-5 py-3.5 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-warm">
                     {loading ? (
                       <tr>
                         <td
-                          colSpan={7}
+                          colSpan={8}
                           className="px-5 py-12 text-center text-muted-ink"
                         >
                           Loading batches...
@@ -206,7 +247,7 @@ export function StockManager({
                     ) : batches.length === 0 ? (
                       <tr>
                         <td
-                          colSpan={7}
+                          colSpan={8}
                           className="px-5 py-14 text-center text-muted-ink"
                         >
                           No stock batches recorded yet. Click{" "}
@@ -261,6 +302,18 @@ export function StockManager({
                             <td className="whitespace-nowrap px-5 py-4 text-xs text-muted-ink">
                               {formatDate(b.receivedAt)}
                             </td>
+                            <td className="whitespace-nowrap px-5 py-4 text-right">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setAdjustBatchId(b.id);
+                                  setAdjustOpen(true);
+                                }}
+                                className="cursor-pointer rounded-full border border-border-warm px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-charcoal hover:bg-beige"
+                              >
+                                Adjust
+                              </button>
+                            </td>
                           </tr>
                         );
                       })
@@ -309,7 +362,15 @@ export function StockManager({
                             {formatDate(m.createdAt)}
                           </td>
                           <td className="whitespace-nowrap px-5 py-4">
-                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-800">
+                            <span
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] ${
+                                m.type === "STOCK_OUT" || m.type === "EXPIRED"
+                                  ? "bg-rose-50 text-rose-800"
+                                  : m.type === "ADJUSTMENT"
+                                  ? "bg-amber-50 text-amber-900"
+                                  : "bg-emerald-50 text-emerald-800"
+                              }`}
+                            >
                               {m.type}
                             </span>
                           </td>
@@ -324,8 +385,20 @@ export function StockManager({
                           <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-charcoal">
                             {m.batch?.batchNumber ?? "—"}
                           </td>
-                          <td className="whitespace-nowrap px-5 py-4 text-right font-medium text-charcoal">
-                            +{m.quantity}
+                          <td
+                            className={`whitespace-nowrap px-5 py-4 text-right font-medium ${
+                              m.type === "STOCK_OUT" || m.type === "EXPIRED"
+                                ? "text-rose-800"
+                                : m.type === "ADJUSTMENT"
+                                ? "text-amber-900"
+                                : "text-charcoal"
+                            }`}
+                          >
+                            {m.type === "STOCK_OUT" || m.type === "EXPIRED"
+                              ? `−${m.quantity}`
+                              : m.type === "ADJUSTMENT"
+                              ? `±${m.quantity}`
+                              : `+${m.quantity}`}
                           </td>
                           <td className="px-5 py-4 text-xs text-muted-ink">
                             {m.reference ? (
@@ -358,6 +431,35 @@ export function StockManager({
             loadStock();
           }}
           onClose={() => setStockInOpen(false)}
+        />
+      )}
+
+      {stockOutOpen && (
+        <StockOutModal
+          products={products}
+          productStocks={productStocks}
+          batches={batches}
+          onSaved={() => {
+            setStockOutOpen(false);
+            loadStock();
+          }}
+          onClose={() => setStockOutOpen(false)}
+        />
+      )}
+
+      {adjustOpen && (
+        <StockAdjustModal
+          batches={batches}
+          initialBatchId={adjustBatchId}
+          onSaved={() => {
+            setAdjustOpen(false);
+            setAdjustBatchId(null);
+            loadStock();
+          }}
+          onClose={() => {
+            setAdjustOpen(false);
+            setAdjustBatchId(null);
+          }}
         />
       )}
     </div>
