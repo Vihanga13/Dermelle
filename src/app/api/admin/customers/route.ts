@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
+import {
+  ADMIN_STAFF_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 function parseOptionalDate(val: unknown): Date | null {
   if (typeof val !== "string" || !val.trim()) return null;
@@ -10,6 +15,7 @@ function parseOptionalDate(val: unknown): Date | null {
 
 export async function GET(request: NextRequest) {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const sp = request.nextUrl.searchParams;
     const q = sp.get("q")?.trim() || "";
     const status = sp.get("status")?.trim() || "";
@@ -53,6 +59,8 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch customers:", error);
     return NextResponse.json(
       { error: "Failed to load customers." },
@@ -63,6 +71,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const body = await request.json();
     const fullName =
       typeof body?.fullName === "string" ? body.fullName.trim() : "";
@@ -116,6 +125,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ customer }, { status: 201 });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to create customer:", error);
     return NextResponse.json(
       { error: "Failed to create customer." },

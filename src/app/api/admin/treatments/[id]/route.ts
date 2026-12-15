@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import {
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -7,6 +12,7 @@ interface RouteContext {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const { id } = await context.params;
     const body = await request.json();
 
@@ -97,6 +103,8 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       treatment: { ...updated, price: Number(updated.price) },
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to update treatment:", error);
     return NextResponse.json(
       { error: "Failed to update treatment." },
@@ -107,6 +115,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const { id } = await context.params;
     const existing = await prisma.treatment.findUnique({
       where: { id },
@@ -134,6 +143,8 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     await prisma.treatment.delete({ where: { id } });
     return NextResponse.json({ ok: true, archived: false });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to delete treatment:", error);
     return NextResponse.json(
       { error: "Failed to delete treatment." },

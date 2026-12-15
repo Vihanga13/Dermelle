@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { slugify } from "@/lib/admin/product-utils";
+import {
+  ADMIN_STAFF_ROLES,
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 export async function GET() {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const categories = await prisma.category.findMany({
       orderBy: { name: "asc" },
       include: {
@@ -12,6 +19,8 @@ export async function GET() {
     });
     return NextResponse.json({ categories });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch categories:", error);
     return NextResponse.json(
       { error: "Failed to load categories." },
@@ -22,6 +31,7 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const body = await request.json();
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const description =
@@ -58,6 +68,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ category }, { status: 201 });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to create category:", error);
     return NextResponse.json(
       { error: "Failed to create category." },

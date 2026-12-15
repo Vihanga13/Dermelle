@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAdminSession } from "@/lib/admin/session";
 import { allocateFefoStockOut } from "@/lib/admin/fefo-stock-out";
+import {
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -9,10 +13,7 @@ interface RouteContext {
 
 export async function POST(request: NextRequest, context: RouteContext) {
   try {
-    const session = await getAdminSession();
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const session = await requireRole(CLINICAL_MANAGER_ROLES);
 
     const { id } = await context.params;
     const body = await request.json();
@@ -167,6 +168,8 @@ export async function POST(request: NextRequest, context: RouteContext) {
         );
       }
     }
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Appointment treatment completion failed:", error);
     return NextResponse.json(
       { error: "Failed to complete treatment for appointment." },

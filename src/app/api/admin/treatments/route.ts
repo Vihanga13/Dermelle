@@ -1,9 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { slugify } from "@/lib/admin/product-utils";
+import {
+  ADMIN_STAFF_ROLES,
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 export async function GET() {
   try {
+    const session = await requireRole(ADMIN_STAFF_ROLES);
+    const canViewSessions = CLINICAL_MANAGER_ROLES.includes(
+      session.role as "ADMIN" | "MANAGER"
+    );
     const [treatments, sessions] = await Promise.all([
       prisma.treatment.findMany({
         orderBy: { name: "asc" },
@@ -18,21 +28,23 @@ export async function GET() {
           _count: { select: { sessions: true } },
         },
       }),
-      prisma.treatmentSession.findMany({
-        orderBy: { completedAt: "desc" },
-        take: 30,
-        include: {
-          treatment: { select: { id: true, name: true, category: true } },
-          performedBy: { select: { id: true, name: true } },
-          usages: {
+      canViewSessions
+        ? prisma.treatmentSession.findMany({
+            orderBy: { completedAt: "desc" },
+            take: 30,
             include: {
-              product: {
-                select: { id: true, name: true, sku: true, unit: true },
+              treatment: { select: { id: true, name: true, category: true } },
+              performedBy: { select: { id: true, name: true } },
+              usages: {
+                include: {
+                  product: {
+                    select: { id: true, name: true, sku: true, unit: true },
+                  },
+                },
               },
             },
-          },
-        },
-      }),
+          })
+        : Promise.resolve([]),
     ]);
 
     return NextResponse.json({
@@ -46,6 +58,8 @@ export async function GET() {
       })),
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch treatments:", error);
     return NextResponse.json(
       { error: "Failed to load treatments." },
@@ -71,6 +85,7 @@ async function generateUniqueTreatmentSlug(name: string): Promise<string> {
 
 export async function POST(request: NextRequest) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const body = await request.json();
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const category =
@@ -149,6 +164,8 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to create treatment:", error);
     return NextResponse.json(
       { error: "Failed to create treatment." },

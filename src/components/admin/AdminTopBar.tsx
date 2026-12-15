@@ -15,8 +15,10 @@ const adminNav = [
   { label: "Customers", href: "/admin/customers" },
   { label: "Appointments", href: "/admin/appointments" },
   { label: "Payments", href: "/admin/payments" },
+  { label: "Doctors", href: "/admin/doctors" },
+  { label: "Users", href: "/admin/users", adminOnly: true },
   { label: "Alerts", href: "/admin/alerts" },
-  { label: "Reports", href: "/admin/reports" },
+  { label: "Reports", href: "/admin/reports", managerOrAdmin: true },
 ];
 
 interface AdminTopBarProps {
@@ -54,8 +56,20 @@ export function AdminTopBar({ user }: AdminTopBarProps) {
             Admin Portal
           </span>
 
-          <nav aria-label="Admin Navigation" className="ml-2 flex items-center gap-1.5">
-            {adminNav.map((item) => {
+          <nav aria-label="Admin Navigation" className="ml-2 flex items-center gap-1.5 overflow-x-auto">
+            {adminNav
+              .filter((item) => {
+                if (item.adminOnly && user.role !== "ADMIN") return false;
+                if (
+                  item.managerOrAdmin &&
+                  user.role !== "ADMIN" &&
+                  user.role !== "MANAGER"
+                ) {
+                  return false;
+                }
+                return true;
+              })
+              .map((item) => {
               const active =
                 item.href === "/admin"
                   ? pathname === "/admin"

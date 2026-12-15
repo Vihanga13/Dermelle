@@ -2,11 +2,18 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import type { Prisma, ProductType } from "@/generated/prisma/client";
 import { buildSkuCandidate, slugify } from "@/lib/admin/product-utils";
+import {
+  ADMIN_STAFF_ROLES,
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 const VALID_TYPES = new Set<ProductType>(["RETAIL", "CLINIC", "BOTH"]);
 
 export async function GET(request: NextRequest) {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const { searchParams } = request.nextUrl;
     const q = searchParams.get("q")?.trim() || "";
     const categoryId = searchParams.get("categoryId")?.trim() || "";
@@ -85,6 +92,8 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch products:", error);
     return NextResponse.json(
       { error: "Failed to load products." },
@@ -124,6 +133,7 @@ async function generateUniqueSlug(name: string): Promise<string> {
 
 export async function POST(request: NextRequest) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const body = await request.json();
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const categoryId =
@@ -221,6 +231,8 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to create product:", error);
     return NextResponse.json(
       { error: "Failed to create product." },

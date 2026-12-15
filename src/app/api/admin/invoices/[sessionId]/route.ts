@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAdminSession } from "@/lib/admin/session";
+import {
+  ADMIN_STAFF_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 import { formatInvoiceNumber } from "@/lib/admin/payments";
 
 interface RouteContext {
@@ -9,10 +13,7 @@ interface RouteContext {
 
 export async function GET(_request: NextRequest, context: RouteContext) {
   try {
-    const admin = await getAdminSession();
-    if (!admin) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    await requireRole(ADMIN_STAFF_ROLES);
 
     const { sessionId } = await context.params;
     const treatmentSession = await prisma.treatmentSession.findUnique({
@@ -76,6 +77,8 @@ export async function GET(_request: NextRequest, context: RouteContext) {
       },
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch invoice:", error);
     return NextResponse.json(
       { error: "Failed to load invoice." },

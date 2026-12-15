@@ -5,6 +5,11 @@ import {
   assertNoOverlappingAppointment,
   parseColomboSlot,
 } from "@/lib/admin/appointments";
+import {
+  ADMIN_STAFF_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 const VALID_STATUSES = new Set<AppointmentStatus>([
   "PENDING",
@@ -20,6 +25,7 @@ interface RouteContext {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const { id } = await context.params;
     const body = await request.json();
 
@@ -80,6 +86,13 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
         await assertNoOverlappingAppointment(tx, startAt, endAt, id);
       }
 
+      const doctorId =
+        body?.doctorId !== undefined
+          ? typeof body.doctorId === "string" && body.doctorId.trim()
+            ? body.doctorId.trim()
+            : null
+          : existing.doctorId;
+
       return tx.appointment.update({
         where: { id },
         data: {
@@ -87,6 +100,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
           startAt,
           endAt,
           adminNotes,
+          doctorId,
         },
         include: {
           customer: {
@@ -122,6 +136,8 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
         { status: 409 }
       );
     }
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to update appointment:", error);
     return NextResponse.json(
       { error: "Failed to update appointment." },

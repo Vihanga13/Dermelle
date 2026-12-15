@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getAuthSession } from "@/lib/admin/session";
 import {
   assertNoOverlappingAppointment,
   parseColomboSlot,
@@ -8,6 +9,7 @@ import { treatments as staticTreatments } from "@/data/treatments";
 
 export async function POST(request: NextRequest) {
   try {
+    const authSession = await getAuthSession();
     const body = await request.json();
     const treatmentRef =
       typeof body?.treatmentId === "string" ? body.treatmentId.trim() : "";
@@ -80,9 +82,13 @@ export async function POST(request: NextRequest) {
     const appointment = await prisma.$transaction(async (tx) => {
       await assertNoOverlappingAppointment(tx, slot.startAt, slot.endAt);
 
-      let customer = email
-        ? await tx.customer.findUnique({ where: { email } })
-        : null;
+      let customer =
+        authSession?.role === "CUSTOMER"
+          ? await tx.customer.findUnique({ where: { userId: authSession.sub } })
+          : null;
+      if (!customer && email) {
+        customer = await tx.customer.findUnique({ where: { email } });
+      }
       if (!customer) {
         customer = await tx.customer.findFirst({ where: { phone } });
       }

@@ -405,6 +405,7 @@ export const ModelName = {
   StockMovement: 'StockMovement',
   Treatment: 'Treatment',
   TreatmentConsumable: 'TreatmentConsumable',
+  DoctorProfile: 'DoctorProfile',
   Customer: 'Customer',
   Appointment: 'Appointment',
   TreatmentSession: 'TreatmentSession',
@@ -425,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "category" | "supplier" | "product" | "stockBatch" | "stockMovement" | "treatment" | "treatmentConsumable" | "customer" | "appointment" | "treatmentSession" | "payment" | "treatmentConsumptionItem"
+    modelProps: "user" | "category" | "supplier" | "product" | "stockBatch" | "stockMovement" | "treatment" | "treatmentConsumable" | "doctorProfile" | "customer" | "appointment" | "treatmentSession" | "payment" | "treatmentConsumptionItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1021,6 +1022,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DoctorProfile: {
+      payload: Prisma.$DoctorProfilePayload<ExtArgs>
+      fields: Prisma.DoctorProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DoctorProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DoctorProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.DoctorProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DoctorProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>
+        }
+        findMany: {
+          args: Prisma.DoctorProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>[]
+        }
+        create: {
+          args: Prisma.DoctorProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>
+        }
+        createMany: {
+          args: Prisma.DoctorProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DoctorProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.DoctorProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>
+        }
+        update: {
+          args: Prisma.DoctorProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.DoctorProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DoctorProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DoctorProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.DoctorProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.DoctorProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDoctorProfile>
+        }
+        groupBy: {
+          args: Prisma.DoctorProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DoctorProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DoctorProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DoctorProfileCountAggregateOutputType> | number
+        }
+      }
+    }
     Customer: {
       payload: Prisma.$CustomerPayload<ExtArgs>
       fields: Prisma.CustomerFieldRefs
@@ -1555,8 +1630,23 @@ export const TreatmentConsumableScalarFieldEnum = {
 export type TreatmentConsumableScalarFieldEnum = (typeof TreatmentConsumableScalarFieldEnum)[keyof typeof TreatmentConsumableScalarFieldEnum]
 
 
+export const DoctorProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  specialty: 'specialty',
+  licenseNumber: 'licenseNumber',
+  bio: 'bio',
+  isAvailable: 'isAvailable',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DoctorProfileScalarFieldEnum = (typeof DoctorProfileScalarFieldEnum)[keyof typeof DoctorProfileScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
+  userId: 'userId',
   fullName: 'fullName',
   phone: 'phone',
   email: 'email',
@@ -1575,6 +1665,7 @@ export const AppointmentScalarFieldEnum = {
   id: 'id',
   customerId: 'customerId',
   treatmentId: 'treatmentId',
+  doctorId: 'doctorId',
   specialistName: 'specialistName',
   startAt: 'startAt',
   endAt: 'endAt',
@@ -1983,6 +2074,7 @@ export type GlobalOmitConfig = {
   stockMovement?: Prisma.StockMovementOmit
   treatment?: Prisma.TreatmentOmit
   treatmentConsumable?: Prisma.TreatmentConsumableOmit
+  doctorProfile?: Prisma.DoctorProfileOmit
   customer?: Prisma.CustomerOmit
   appointment?: Prisma.AppointmentOmit
   treatmentSession?: Prisma.TreatmentSessionOmit

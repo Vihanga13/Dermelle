@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAdminSession } from "@/lib/admin/session";
+import {
+  ADMIN_STAFF_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 function parseOptionalDate(value: unknown): Date | null {
   if (typeof value !== "string" || !value.trim()) return null;
@@ -10,10 +14,7 @@ function parseOptionalDate(value: unknown): Date | null {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getAdminSession();
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const session = await requireRole(ADMIN_STAFF_ROLES);
 
     const body = await request.json();
     const productId =
@@ -139,6 +140,8 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Stock In transaction failed:", error);
     return NextResponse.json(
       { error: "Failed to record stock receipt." },

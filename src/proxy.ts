@@ -1,41 +1,113 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE_NAME, verifyAdminToken } from "@/lib/admin/token";
 
+const ADMIN_ROLES = new Set(["ADMIN", "MANAGER", "STAFF"]);
+
+function getDashboardForRole(role: string): string {
+  if (role === "DOCTOR") return "/doctor";
+  if (role === "CUSTOMER") return "/account";
+  return "/admin";
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = token ? await verifyAdminToken(token) : null;
 
-  // Allow login & logout API routes without an existing session
   if (
     pathname === "/api/admin/login" ||
-    pathname === "/api/admin/logout"
+    pathname === "/api/admin/logout" ||
+    pathname.startsWith("/api/auth/")
   ) {
     return NextResponse.next();
   }
 
-  // Protect all other /api/admin/* endpoints
+  // API protections
   if (pathname.startsWith("/api/admin")) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    return NextResponse.next();
-  }
-
-  // Redirect already-authenticated admins away from /admin/login
-  if (pathname === "/admin/login") {
-    if (session) {
-      return NextResponse.redirect(new URL("/admin", request.url));
+    if (!ADMIN_ROLES.has(session.role)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
     return NextResponse.next();
   }
 
-  // Protect /admin and all nested /admin/* routes
+  if (pathname.startsWith("/api/doctor")) {
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (session.role !== "DOCTOR" && session.role !== "ADMIN") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname.startsWith("/api/account")) {
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (session.role !== "CUSTOMER") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+    return NextResponse.next();
+  }
+
+  // Auth pages redirect if already signed in
+  if (
+    pathname === "/login" ||
+    pathname === "/register" ||
+    pathname === "/admin/login"
+  ) {
+    if (session) {
+      return NextResponse.redirect(
+        new URL(getDashboardForRole(session.role), request.url)
+      );
+    }
+    return NextResponse.next();
+  }
+
+  // Admin portal pages
   if (pathname.startsWith("/admin")) {
     if (!session) {
       const loginUrl = new URL("/admin/login", request.url);
       loginUrl.searchParams.set("from", pathname);
       return NextResponse.redirect(loginUrl);
+    }
+    if (!ADMIN_ROLES.has(session.role)) {
+      return NextResponse.redirect(
+        new URL(getDashboardForRole(session.role), request.url)
+      );
+    }
+    return NextResponse.next();
+  }
+
+  // Doctor portal pages
+  if (pathname.startsWith("/doctor")) {
+    if (!session) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("from", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+    if (session.role !== "DOCTOR" && session.role !== "ADMIN") {
+      return NextResponse.redirect(
+        new URL(getDashboardForRole(session.role), request.url)
+      );
+    }
+    return NextResponse.next();
+  }
+
+  // Customer portal pages
+  if (pathname.startsWith("/account")) {
+    if (!session) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("from", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+    if (session.role !== "CUSTOMER") {
+      return NextResponse.redirect(
+        new URL(getDashboardForRole(session.role), request.url)
+      );
     }
     return NextResponse.next();
   }
@@ -44,5 +116,14 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: [
+    "/login",
+    "/register",
+    "/admin/:path*",
+    "/api/admin/:path*",
+    "/doctor/:path*",
+    "/api/doctor/:path*",
+    "/account/:path*",
+    "/api/account/:path*",
+  ],
 };

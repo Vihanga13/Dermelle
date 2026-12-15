@@ -36,6 +36,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!["ADMIN", "MANAGER", "STAFF"].includes(user.role)) {
+      return NextResponse.json(
+        { error: "Please use the main /login page for your account." },
+        { status: 403 }
+      );
+    }
+
     await createAdminSessionCookie({
       sub: user.id,
       email: user.email,

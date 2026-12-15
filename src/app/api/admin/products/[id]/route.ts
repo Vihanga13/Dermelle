@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import type { ProductType } from "@/generated/prisma/client";
+import {
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 const VALID_TYPES = new Set<ProductType>(["RETAIL", "CLINIC", "BOTH"]);
 
@@ -10,6 +15,7 @@ interface RouteContext {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const { id } = await context.params;
     const body = await request.json();
 
@@ -127,6 +133,8 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       },
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to update product:", error);
     return NextResponse.json(
       { error: "Failed to update product." },
@@ -137,6 +145,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const { id } = await context.params;
     const existing = await prisma.product.findUnique({
       where: { id },
@@ -166,6 +175,8 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     await prisma.product.delete({ where: { id } });
     return NextResponse.json({ ok: true, archived: false });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to delete product:", error);
     return NextResponse.json(
       { error: "Failed to delete product." },

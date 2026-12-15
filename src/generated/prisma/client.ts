@@ -82,6 +82,11 @@ export type Treatment = Prisma.TreatmentModel
  */
 export type TreatmentConsumable = Prisma.TreatmentConsumableModel
 /**
+ * Model DoctorProfile
+ * 
+ */
+export type DoctorProfile = Prisma.DoctorProfileModel
+/**
  * Model Customer
  * 
  */

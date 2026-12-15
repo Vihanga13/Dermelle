@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAdminSession } from "@/lib/admin/session";
+import {
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 interface LockedBatchRow {
   id: string;
@@ -11,10 +15,7 @@ interface LockedBatchRow {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getAdminSession();
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const session = await requireRole(CLINICAL_MANAGER_ROLES);
 
     const body = await request.json();
     const batchId =
@@ -142,6 +143,8 @@ export async function POST(request: NextRequest) {
         );
       }
     }
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
 
     console.error("Stock adjustment transaction failed:", error);
     return NextResponse.json(

@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAdminSession } from "@/lib/admin/session";
+import {
+  ADMIN_STAFF_ROLES,
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
-
-const CLINICAL_RECORD_ROLES = new Set(["ADMIN", "MANAGER"]);
 
 function parseOptionalDate(val: unknown): Date | null {
   if (typeof val !== "string" || !val.trim()) return null;
@@ -16,13 +19,12 @@ function parseOptionalDate(val: unknown): Date | null {
 
 export async function GET(_request: NextRequest, context: RouteContext) {
   try {
-    const session = await getAdminSession();
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const session = await requireRole(ADMIN_STAFF_ROLES);
 
     const { id } = await context.params;
-    const canViewClinical = CLINICAL_RECORD_ROLES.has(session.role);
+    const canViewClinical = CLINICAL_MANAGER_ROLES.includes(
+      session.role as "ADMIN" | "MANAGER"
+    );
 
     const customer = await prisma.customer.findUnique({
       where: { id },
@@ -56,6 +58,8 @@ export async function GET(_request: NextRequest, context: RouteContext) {
       canViewClinical,
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch customer:", error);
     return NextResponse.json(
       { error: "Failed to load customer." },
@@ -66,6 +70,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const { id } = await context.params;
     const body = await request.json();
 
@@ -146,6 +151,8 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     return NextResponse.json({ customer });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to update customer:", error);
     return NextResponse.json(
       { error: "Failed to update customer." },
@@ -156,6 +163,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   try {
+    await requireRole(CLINICAL_MANAGER_ROLES);
     const { id } = await context.params;
     const existing = await prisma.customer.findUnique({ where: { id } });
     if (!existing) {
@@ -173,6 +181,8 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
 
     return NextResponse.json({ ok: true, archived: true, customer: archived });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to archive customer:", error);
     return NextResponse.json(
       { error: "Failed to archive customer." },

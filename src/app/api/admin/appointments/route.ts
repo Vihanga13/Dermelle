@@ -5,6 +5,11 @@ import {
   assertNoOverlappingAppointment,
   parseColomboSlot,
 } from "@/lib/admin/appointments";
+import {
+  ADMIN_STAFF_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 
 const VALID_STATUSES = new Set<AppointmentStatus>([
   "PENDING",
@@ -39,6 +44,7 @@ function getWindowBounds(view: string, dateStr: string) {
 
 export async function GET(request: NextRequest) {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const sp = request.nextUrl.searchParams;
     const view = sp.get("view") || "week";
     const date = sp.get("date") || new Date().toISOString().slice(0, 10);
@@ -95,6 +101,8 @@ export async function GET(request: NextRequest) {
       })),
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch appointments:", error);
     return NextResponse.json(
       { error: "Failed to load appointments." },
@@ -105,6 +113,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    await requireRole(ADMIN_STAFF_ROLES);
     const body = await request.json();
     const customerId =
       typeof body?.customerId === "string" ? body.customerId.trim() : "";
@@ -199,13 +208,15 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
-    if (error instanceof Error && error.message === "SLOT_CONFLICT") {
-      return NextResponse.json(
-        { error: "This time slot overlaps with an existing appointment." },
-        { status: 409 }
-      );
-    }
-    console.error("Failed to create appointment:", error);
+      if (error instanceof Error && error.message === "SLOT_CONFLICT") {
+        return NextResponse.json(
+          { error: "This time slot overlaps with an existing appointment." },
+          { status: 409 }
+        );
+      }
+      const authRes = handleAuthError(error);
+      if (authRes) return authRes;
+      console.error("Failed to create appointment:", error);
     return NextResponse.json(
       { error: "Failed to create appointment." },
       { status: 500 }

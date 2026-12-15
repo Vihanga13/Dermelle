@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/admin/session";
+import {
+  CLINICAL_MANAGER_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 import {
   getBusinessReports,
   type BusinessReportPeriod,
@@ -9,10 +13,7 @@ const VALID_PERIODS = new Set<BusinessReportPeriod>(["day", "week", "month"]);
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getAdminSession();
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    await requireRole(CLINICAL_MANAGER_ROLES);
 
     const { searchParams } = new URL(request.url);
     const periodParam = searchParams.get("period") || "month";
@@ -26,6 +27,8 @@ export async function GET(request: NextRequest) {
     const data = await getBusinessReports(period, dateParam);
     return NextResponse.json(data);
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to generate business reports:", error);
     return NextResponse.json(
       { error: "Failed to generate business reports." },

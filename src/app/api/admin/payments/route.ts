@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAdminSession } from "@/lib/admin/session";
+import {
+  ADMIN_STAFF_ROLES,
+  handleAuthError,
+  requireRole,
+} from "@/lib/admin-permissions";
 import {
   computePaymentStatus,
   generateReceiptNumber,
@@ -25,10 +29,7 @@ const VALID_STATUSES = new Set<PaymentStatus>([
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getAdminSession();
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    await requireRole(ADMIN_STAFF_ROLES);
 
     const { searchParams } = new URL(request.url);
     const dateParam = searchParams.get("date") || getColomboTodayStr();
@@ -207,6 +208,8 @@ export async function GET(request: NextRequest) {
       })),
     });
   } catch (error) {
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to fetch payments:", error);
     return NextResponse.json(
       { error: "Failed to load payments and invoices." },
@@ -217,10 +220,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const admin = await getAdminSession();
-    if (!admin) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const admin = await requireRole(ADMIN_STAFF_ROLES);
 
     const body = await request.json();
     const sessionId =
@@ -353,6 +353,8 @@ export async function POST(request: NextRequest) {
         );
       }
     }
+    const authRes = handleAuthError(error);
+    if (authRes) return authRes;
     console.error("Failed to record payment:", error);
     return NextResponse.json(
       { error: "Failed to record payment." },
