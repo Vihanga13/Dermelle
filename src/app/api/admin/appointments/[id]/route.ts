@@ -116,6 +116,9 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
               price: true,
             },
           },
+          doctor: {
+            select: { id: true, user: { select: { name: true } } },
+          },
           treatmentSession: { select: { id: true, completedAt: true } },
         },
       });

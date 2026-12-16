@@ -85,6 +85,9 @@ export async function GET(request: NextRequest) {
             price: true,
           },
         },
+        doctor: {
+          select: { id: true, user: { select: { name: true } } },
+        },
         treatmentSession: {
           select: { id: true, completedAt: true },
         },
@@ -189,6 +192,9 @@ export async function POST(request: NextRequest) {
               durationMinutes: true,
               price: true,
             },
+          },
+          doctor: {
+            select: { id: true, user: { select: { name: true } } },
           },
           treatmentSession: { select: { id: true, completedAt: true } },
         },

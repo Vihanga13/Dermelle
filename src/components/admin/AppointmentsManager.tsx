@@ -27,6 +27,7 @@ interface AppointmentRow {
   id: string;
   customerId: string;
   treatmentId: string;
+  doctorId: string | null;
   specialistName: string | null;
   startAt: string;
   endAt: string;
@@ -47,7 +48,17 @@ interface AppointmentRow {
     durationMinutes: number;
     price: number;
   };
+  doctor: {
+    id: string;
+    user: { name: string };
+  } | null;
   treatmentSession: { id: string; completedAt: string } | null;
+}
+
+interface DoctorOption {
+  id: string;
+  name: string;
+  specialty: string | null;
 }
 
 interface AppointmentsManagerProps {
@@ -55,6 +66,7 @@ interface AppointmentsManagerProps {
   customers: AppointmentCustomerOption[];
   treatments: AppointmentTreatmentOption[];
   products: ConsumableProductOption[];
+  doctors: DoctorOption[];
 }
 
 const STATUS_STYLE: Record<string, string> = {
@@ -95,6 +107,7 @@ export function AppointmentsManager({
   customers,
   treatments,
   products,
+  doctors,
 }: AppointmentsManagerProps) {
   const [displayMode, setDisplayMode] = useState<"list" | "calendar">("list");
   const [period, setPeriod] = useState<"day" | "week" | "month">("week");
@@ -173,6 +186,23 @@ export function AppointmentsManager({
     if (!res.ok) {
       setError(data?.error || "Failed to update appointment status.");
     } else {
+      loadAppointments();
+    }
+  };
+
+  const assignDoctor = async (id: string, doctorId: string) => {
+    setError(null);
+    setNotice(null);
+    const res = await fetch(`/api/admin/appointments/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ doctorId: doctorId || null }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data?.error || "Failed to assign doctor.");
+    } else {
+      setNotice("Doctor assignment updated.");
       loadAppointments();
     }
   };
@@ -459,6 +489,27 @@ export function AppointmentsManager({
                               <p className="text-xs text-muted-ink">
                                 {a.treatment.durationMinutes} min
                               </p>
+                              <div className="mt-1.5">
+                                <select
+                                  aria-label="Assign doctor"
+                                  value={a.doctorId ?? ""}
+                                  disabled={
+                                    a.status === "CANCELLED" ||
+                                    a.status === "COMPLETED"
+                                  }
+                                  onChange={(e) =>
+                                    assignDoctor(a.id, e.target.value)
+                                  }
+                                  className="rounded-lg border border-border-warm bg-cream px-2 py-1 text-[11px] text-charcoal disabled:opacity-60"
+                                >
+                                  <option value="">Unassigned doctor</option>
+                                  {doctors.map((d) => (
+                                    <option key={d.id} value={d.id}>
+                                      {d.name}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
                             </td>
                             <td className="px-5 py-4 text-xs text-muted-ink">
                               {a.customerNotes && (

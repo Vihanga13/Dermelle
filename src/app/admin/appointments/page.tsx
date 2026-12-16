@@ -11,7 +11,7 @@ export default async function AdminAppointmentsPage() {
   }
 
   const now = new Date();
-  const [customers, rawTreatments, rawProducts] = await Promise.all([
+  const [customers, rawTreatments, rawProducts, rawDoctors] = await Promise.all([
     prisma.customer.findMany({
       where: { isActive: true },
       orderBy: { fullName: "asc" },
@@ -39,6 +39,11 @@ export default async function AdminAppointmentsPage() {
         },
       },
     }),
+    prisma.doctorProfile.findMany({
+      where: { isAvailable: true, user: { isActive: true } },
+      orderBy: { createdAt: "asc" },
+      include: { user: { select: { name: true } } },
+    }),
   ]);
 
   const treatments = rawTreatments.map((t) => ({
@@ -59,12 +64,19 @@ export default async function AdminAppointmentsPage() {
     usableStock: p.batches.reduce((sum, b) => sum + b.remainingQty, 0),
   }));
 
+  const doctors = rawDoctors.map((d) => ({
+    id: d.id,
+    name: d.user.name,
+    specialty: d.specialty,
+  }));
+
   return (
     <AppointmentsManager
       user={session}
       customers={customers}
       treatments={treatments}
       products={products}
+      doctors={doctors}
     />
   );
 }
