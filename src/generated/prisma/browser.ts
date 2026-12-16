@@ -83,6 +83,11 @@ export type TreatmentSession = Prisma.TreatmentSessionModel
  */
 export type Payment = Prisma.PaymentModel
 /**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
  * Model TreatmentConsumptionItem
  * 
  */

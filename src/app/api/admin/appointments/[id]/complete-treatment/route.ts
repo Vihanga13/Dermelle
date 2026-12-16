@@ -6,6 +6,7 @@ import {
   handleAuthError,
   requireRole,
 } from "@/lib/admin-permissions";
+import { recordAuditLog } from "@/lib/admin/audit";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -139,6 +140,22 @@ export async function POST(request: NextRequest, context: RouteContext) {
         where: { id: appointment.id },
         data: { status: "COMPLETED" },
       });
+
+      await recordAuditLog(
+        {
+          actor: session,
+          action: "TREATMENT_COMPLETED",
+          entityType: "TreatmentSession",
+          entityId: completedSession.id,
+          summary: `Completed ${appointment.treatment.name} for ${appointment.customer.fullName}`,
+          metadata: {
+            appointmentId: appointment.id,
+            treatmentId: appointment.treatment.id,
+            totalFee,
+          },
+        },
+        tx
+      );
 
       return completedSession;
     });

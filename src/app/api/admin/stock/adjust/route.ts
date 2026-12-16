@@ -5,6 +5,7 @@ import {
   handleAuthError,
   requireRole,
 } from "@/lib/admin-permissions";
+import { recordAuditLog } from "@/lib/admin/audit";
 
 interface LockedBatchRow {
   id: string;
@@ -108,6 +109,24 @@ export async function POST(request: NextRequest) {
           performedBy: { select: { id: true, name: true, email: true } },
         },
       });
+
+      await recordAuditLog(
+        {
+          actor: session,
+          action: kind === "EXPIRED" ? "STOCK_EXPIRED_WRITEOFF" : "STOCK_ADJUSTED",
+          entityType: "StockBatch",
+          entityId: batch.id,
+          summary: `Batch ${batch.batchNumber} adjusted from ${previousQty} to ${newQuantity} (${reasonInput})`,
+          metadata: {
+            batchNumber: batch.batchNumber,
+            productId: batch.productId,
+            previousQty,
+            newQuantity,
+            reason: reasonInput,
+          },
+        },
+        tx
+      );
 
       return {
         batchId: batch.id,

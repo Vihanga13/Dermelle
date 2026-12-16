@@ -64,6 +64,7 @@ model User {
   payments        Payment[]
   doctorProfile   DoctorProfile?
   customerProfile Customer?
+  auditLogs       AuditLog[]
 }
 
 model Category {
@@ -299,6 +300,24 @@ model Payment {
   @@index([customerId])
   @@index([paidAt])
   @@index([method])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String?
+  actorRole  String?
+  action     String
+  entityType String
+  entityId   String
+  summary    String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@index([createdAt])
 }
 
 model TreatmentConsumptionItem {

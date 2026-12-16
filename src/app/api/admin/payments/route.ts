@@ -5,6 +5,7 @@ import {
   handleAuthError,
   requireRole,
 } from "@/lib/admin-permissions";
+import { recordAuditLog } from "@/lib/admin/audit";
 import {
   computePaymentStatus,
   generateReceiptNumber,
@@ -319,6 +320,24 @@ export async function POST(request: NextRequest) {
         where: { id: treatmentSession.id },
         data: { paymentStatus: nextStatus },
       });
+
+      await recordAuditLog(
+        {
+          actor: admin,
+          action: "PAYMENT_RECORDED",
+          entityType: "Payment",
+          entityId: payment.id,
+          summary: `Recorded ${method} payment of LKR ${roundedAmount.toFixed(2)} (${payment.receiptNumber})`,
+          metadata: {
+            sessionId: treatmentSession.id,
+            amount: roundedAmount,
+            method,
+            receiptNumber: payment.receiptNumber,
+            paymentStatus: nextStatus,
+          },
+        },
+        tx
+      );
 
       return {
         payment: { ...payment, amount: Number(payment.amount) },

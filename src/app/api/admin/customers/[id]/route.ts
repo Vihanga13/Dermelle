@@ -6,6 +6,7 @@ import {
   handleAuthError,
   requireRole,
 } from "@/lib/admin-permissions";
+import { recordAuditLog } from "@/lib/admin/audit";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -70,7 +71,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
-    await requireRole(ADMIN_STAFF_ROLES);
+    const actor = await requireRole(ADMIN_STAFF_ROLES);
     const { id } = await context.params;
     const body = await request.json();
 
@@ -148,6 +149,24 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
         _count: { select: { treatmentSessions: true } },
       },
     });
+
+    const changedFields: string[] = [];
+    if (fullName !== existing.fullName) changedFields.push("fullName");
+    if (phone !== existing.phone) changedFields.push("phone");
+    if (email !== existing.email) changedFields.push("email");
+    if (address !== existing.address) changedFields.push("address");
+    if (notes !== existing.notes) changedFields.push("notes");
+    if (isActive !== existing.isActive) changedFields.push("isActive");
+    if (changedFields.length > 0) {
+      await recordAuditLog({
+        actor,
+        action: "CUSTOMER_UPDATED",
+        entityType: "Customer",
+        entityId: id,
+        summary: `Updated customer ${customer.fullName} (${changedFields.join(", ")})`,
+        metadata: { changedFields },
+      });
+    }
 
     return NextResponse.json({ customer });
   } catch (error) {

@@ -92,6 +92,17 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
+    const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+    if (existing.startAt.getTime() - Date.now() < TWO_HOURS_MS) {
+      return NextResponse.json(
+        {
+          error:
+            "Appointments within 2 hours of start time cannot be modified online. Please call +94 76 449 0954.",
+        },
+        { status: 409 }
+      );
+    }
+
     if (action === "CANCEL") {
       const updated = await prisma.appointment.update({
         where: { id },

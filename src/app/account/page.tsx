@@ -46,10 +46,11 @@ export default async function CustomerAccountPage() {
     },
   });
 
-  const upcomingCount =
+  const upcomingAppointments =
     customer?.appointments.filter(
       (a) => a.status === "PENDING" || a.status === "CONFIRMED"
-    ).length ?? 0;
+    ) ?? [];
+  const upcomingCount = upcomingAppointments.length;
 
   let outstandingTotal = 0;
   for (const s of customer?.treatmentSessions ?? []) {
@@ -110,6 +111,61 @@ export default async function CustomerAccountPage() {
             </div>
           </div>
 
+          {/* Upcoming Appointment Cards */}
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-2xl text-charcoal">
+                Upcoming Appointments
+              </h2>
+              <Link
+                href="/account/appointments"
+                className="text-[11px] font-medium uppercase tracking-[0.14em] text-taupe-dark hover:text-charcoal"
+              >
+                View All →
+              </Link>
+            </div>
+            {upcomingAppointments.length === 0 ? (
+              <div className="rounded-2xl border border-border-warm bg-white p-6 text-xs text-muted-ink">
+                You have no upcoming appointments scheduled.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {upcomingAppointments.map((a) => (
+                  <div
+                    key={a.id}
+                    className="rounded-2xl border border-border-warm bg-white p-5 space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium text-deep-brown">
+                        {a.startAt.toLocaleDateString("en-LK", {
+                          weekday: "short",
+                          month: "short",
+                          day: "numeric",
+                          timeZone: "Asia/Colombo",
+                        })}{" "}
+                        ·{" "}
+                        {a.startAt.toLocaleTimeString("en-LK", {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          timeZone: "Asia/Colombo",
+                        })}
+                      </span>
+                      <span className="rounded-full bg-beige px-2.5 py-0.5 text-[10px] font-medium uppercase text-charcoal">
+                        {a.status}
+                      </span>
+                    </div>
+                    <p className="font-serif text-lg text-charcoal">
+                      {a.treatment.name}
+                    </p>
+                    <p className="text-xs text-muted-ink">
+                      Doctor: {a.doctor?.user.name ?? "Assigned upon confirmation"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Treatment & Invoice History */}
             <section className="rounded-2xl border border-border-warm bg-white p-6">
@@ -147,9 +203,17 @@ export default async function CustomerAccountPage() {
                             {formatLkr(Number(s.totalFee))}
                           </p>
                         </div>
-                        <span className="rounded-full bg-beige px-2.5 py-0.5 text-[10px] font-medium uppercase text-charcoal">
-                          {PAYMENT_STATUS_LABELS[s.paymentStatus]}
-                        </span>
+                        <div className="text-right space-y-1">
+                          <span className="block rounded-full bg-beige px-2.5 py-0.5 text-[10px] font-medium uppercase text-charcoal">
+                            {PAYMENT_STATUS_LABELS[s.paymentStatus]}
+                          </span>
+                          <Link
+                            href={`/account/invoices/${s.id}`}
+                            className="inline-block text-[10px] font-medium uppercase tracking-[0.1em] text-taupe-dark hover:text-charcoal"
+                          >
+                            Invoice / Print
+                          </Link>
+                        </div>
                       </div>
                     );
                   })}

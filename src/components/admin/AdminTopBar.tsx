@@ -17,6 +17,7 @@ const adminNav = [
   { label: "Payments", href: "/admin/payments" },
   { label: "Doctors", href: "/admin/doctors" },
   { label: "Users", href: "/admin/users", adminOnly: true },
+  { label: "Audit", href: "/admin/audit", adminOnly: true },
   { label: "Alerts", href: "/admin/alerts" },
   { label: "Reports", href: "/admin/reports", managerOrAdmin: true },
 ];

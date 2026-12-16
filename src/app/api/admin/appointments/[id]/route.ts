@@ -10,6 +10,7 @@ import {
   handleAuthError,
   requireRole,
 } from "@/lib/admin-permissions";
+import { recordAuditLog } from "@/lib/admin/audit";
 
 const VALID_STATUSES = new Set<AppointmentStatus>([
   "PENDING",
@@ -25,7 +26,7 @@ interface RouteContext {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
-    await requireRole(ADMIN_STAFF_ROLES);
+    const actor = await requireRole(ADMIN_STAFF_ROLES);
     const { id } = await context.params;
     const body = await request.json();
 
@@ -93,7 +94,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
             : null
           : existing.doctorId;
 
-      return tx.appointment.update({
+      const updatedAppt = await tx.appointment.update({
         where: { id },
         data: {
           status: nextStatus,
@@ -118,6 +119,43 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
           treatmentSession: { select: { id: true, completedAt: true } },
         },
       });
+
+      if (doctorId !== existing.doctorId) {
+        await recordAuditLog(
+          {
+            actor,
+            action: "APPOINTMENT_REASSIGNED",
+            entityType: "Appointment",
+            entityId: id,
+            summary: `Reassigned appointment from ${existing.doctorId ?? "unassigned"} to ${doctorId ?? "unassigned"}`,
+            metadata: {
+              previousDoctorId: existing.doctorId,
+              newDoctorId: doctorId,
+            },
+          },
+          tx
+        );
+      } else if (
+        nextStatus !== existing.status ||
+        startAt.getTime() !== existing.startAt.getTime()
+      ) {
+        await recordAuditLog(
+          {
+            actor,
+            action: "APPOINTMENT_UPDATED",
+            entityType: "Appointment",
+            entityId: id,
+            summary: `Updated appointment status (${existing.status} -> ${nextStatus})`,
+            metadata: {
+              previousStatus: existing.status,
+              newStatus: nextStatus,
+            },
+          },
+          tx
+        );
+      }
+
+      return updatedAppt;
     });
 
     return NextResponse.json({
