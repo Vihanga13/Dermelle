@@ -171,7 +171,23 @@ export function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.12em] text-taupe-light">
           <p>© 2026 DERMELLE Clinic. All rights reserved.</p>
-          <p>Board-Certified Dermatology &amp; Trichology</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              href="/login"
+              className="transition-colors duration-300 hover:text-cream"
+            >
+              Patient &amp; Doctor Portal
+            </Link>
+            <Link
+              href="/admin/login"
+              className="transition-colors duration-300 hover:text-cream"
+            >
+              Staff Login
+            </Link>
+            <span className="hidden md:inline">
+              Board-Certified Dermatology &amp; Trichology
+            </span>
+          </div>
         </div>
       </div>
     </footer>

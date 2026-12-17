@@ -35,9 +35,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${cormorant.variable} ${jakarta.variable}`}
     >
-      <body className="bg-cream text-charcoal font-sans antialiased">
+      <body
+        suppressHydrationWarning
+        className="bg-cream text-charcoal font-sans antialiased"
+      >
         <CartProvider>
           <BookingProvider>
             {children}

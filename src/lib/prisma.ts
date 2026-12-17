@@ -9,8 +9,16 @@ const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
 });
 
+const existingPrisma = globalForPrisma.prisma;
+const hasLatestModels =
+  existingPrisma &&
+  "customer" in existingPrisma &&
+  "appointment" in existingPrisma &&
+  "payment" in existingPrisma &&
+  "auditLog" in existingPrisma;
+
 export const prisma =
-  globalForPrisma.prisma ??
+  (hasLatestModels ? existingPrisma : undefined) ??
   new PrismaClient({ adapter });
 
 if (process.env.NODE_ENV !== "production") {
