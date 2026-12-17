@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingBag, Menu, X, ArrowRight } from "lucide-react";
+import { ShoppingBag, Menu, X, ArrowRight, User } from "lucide-react";
 import {
   motion,
   AnimatePresence,
@@ -54,6 +54,24 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [isCustomer, setIsCustomer] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/logout")
+      .then((res) => (res.ok ? res.json() : { user: null }))
+      .then((data) => {
+        if (active) {
+          setIsCustomer(data?.user?.role === "CUSTOMER");
+        }
+      })
+      .catch(() => {
+        if (active) setIsCustomer(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   const lastY = useRef(0);
   const { scrollY } = useScroll();
@@ -158,6 +176,15 @@ export function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link
+              href={isCustomer ? "/account" : "/login"}
+              aria-label={isCustomer ? "My Account" : "Patient Login"}
+              className="hidden h-10 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-cream/90 transition-colors duration-300 hover:bg-cream/10 hover:text-cream sm:inline-flex"
+            >
+              <User className="h-4 w-4" strokeWidth={1.25} />
+              <span>{isCustomer ? "My Account" : "Sign In"}</span>
+            </Link>
+
             <button
               type="button"
               onClick={openCart}
@@ -289,6 +316,24 @@ export function Header() {
                 Book consultation
                 <ArrowRight className="h-4 w-4" strokeWidth={1.25} />
               </button>
+
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
+                <Link
+                  href={isCustomer ? "/account" : "/login"}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-2 rounded-full border border-cream/25 py-3 text-xs font-medium uppercase tracking-wider text-cream hover:bg-cream/10"
+                >
+                  <User className="h-3.5 w-3.5" strokeWidth={1.25} />
+                  {isCustomer ? "My Account" : "Patient Login"}
+                </Link>
+                <Link
+                  href="/doctor/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center rounded-full border border-cream/25 py-3 text-xs font-medium uppercase tracking-wider text-sand hover:bg-cream/10"
+                >
+                  Doctor Portal
+                </Link>
+              </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-taupe-light">
                 <div className="space-y-1">

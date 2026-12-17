@@ -1,12 +1,19 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, ArrowLeft, Calendar, Clock } from "lucide-react";
 import { useBooking } from "@/context/BookingContext";
 import { treatments } from "@/data/treatments";
 import { specialists } from "@/data/specialists";
 import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
+import {
+  clearBookingDraft,
+  loadBookingDraft,
+  saveBookingDraft,
+} from "@/lib/booking-draft";
 
 interface SlotOption {
   time: string;
@@ -34,8 +41,18 @@ function getUpcomingDates(days = 7): { value: string; label: string }[] {
 }
 
 export function BookingModal() {
-  const { isOpen, preselectedTreatmentId, closeBooking } = useBooking();
+  const router = useRouter();
+  const { isOpen, preselectedTreatmentId, openBooking, closeBooking } =
+    useBooking();
   const availableDates = useMemo(() => getUpcomingDates(7), []);
+
+  const [authChecked, setAuthChecked] = useState(false);
+  const [authCustomer, setAuthCustomer] = useState<{
+    sub: string;
+    name: string;
+    email: string;
+    role: string;
+  } | null>(null);
 
   const [step, setStep] = useState(1);
   const [manualTreatmentId, setManualTreatmentId] = useState<string | null>(null);
@@ -129,8 +146,84 @@ export function BookingModal() {
     };
   }, [isOpen, selectedDate, selectedTreatmentId]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("resumeBooking") === "1") {
+      const draft = loadBookingDraft();
+      if (draft) {
+        setManualTreatmentId(draft.treatmentId);
+        setSelectedSpecialistId(draft.specialistId);
+        setSelectedDate(draft.date);
+        setSelectedTime(draft.time);
+        setNotes(draft.notes);
+        setStep(4);
+        openBooking(draft.treatmentId);
+      }
+      params.delete("resumeBooking");
+      const nextSearch = params.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}`;
+      window.history.replaceState({}, "", nextUrl);
+    }
+  }, [openBooking]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    setAuthChecked(false);
+    fetch("/api/auth/logout")
+      .then((res) => (res.ok ? res.json() : { user: null }))
+      .then(async (data) => {
+        if (!active) return;
+        const user = data?.user ?? null;
+        if (user && user.role === "CUSTOMER") {
+          setAuthCustomer(user);
+          setClientName(user.name || "");
+          setClientEmail(user.email || "");
+          const profRes = await fetch("/api/account/profile");
+          if (active && profRes.ok) {
+            const profData = await profRes.json();
+            if (profData?.profile) {
+              setClientName(profData.profile.fullName || user.name || "");
+              setClientEmail(profData.profile.email || user.email || "");
+              setClientPhone(profData.profile.phone || "");
+            }
+          }
+        } else {
+          setAuthCustomer(null);
+        }
+      })
+      .catch(() => {
+        if (active) setAuthCustomer(null);
+      })
+      .finally(() => {
+        if (active) setAuthChecked(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen]);
+
+  const redirectToAuthForBooking = (target: "/login" | "/register") => {
+    saveBookingDraft({
+      treatmentId: selectedTreatmentId,
+      specialistId: selectedSpecialistId,
+      date: selectedDate,
+      time: selectedTime,
+      notes,
+      returnPath:
+        typeof window !== "undefined" ? window.location.pathname : "/",
+    });
+    closeBooking();
+    router.push(`${target}?from=booking`);
+  };
+
   const handleConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!authCustomer) {
+      redirectToAuthForBooking("/login");
+      return;
+    }
     if (!selectedDate || !selectedTime) {
       setBookingError("Please select an available date and time.");
       return;
@@ -146,18 +239,20 @@ export function BookingModal() {
           treatmentId: selectedTreatmentId,
           date: selectedDate,
           time: selectedTime,
-          fullName: clientName,
-          phone: clientPhone,
-          email: clientEmail,
           specialistName: selectedSpecialist,
           notes,
         }),
       });
+      if (res.status === 401) {
+        redirectToAuthForBooking("/login");
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setBookingError(data.error || "Unable to complete booking.");
         return;
       }
+      clearBookingDraft();
       const refId: string = data.appointment?.id ?? "";
       setBookingRef(`DRM-${refId.slice(-6).toUpperCase()}`);
     } catch {
@@ -427,7 +522,7 @@ export function BookingModal() {
                     </div>
                   )}
 
-                  {/* Step 4: Client Details */}
+                  {/* Step 4: Review & Patient Sign-In / Submit */}
                   {step === 4 && (
                     <form
                       id="booking-details-form"
@@ -448,61 +543,106 @@ export function BookingModal() {
                         </div>
                       )}
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
-                            Full Name
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={clientName}
-                            onChange={(e) => setClientName(e.target.value)}
-                            placeholder="Sophia Laurent"
-                            className="w-full border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-taupe focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
-                            Phone
-                          </label>
-                          <input
-                            type="tel"
-                            required
-                            value={clientPhone}
-                            onChange={(e) => setClientPhone(e.target.value)}
-                            placeholder="+1 (212) 555-0148"
-                            className="w-full border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-taupe focus:outline-none"
-                          />
-                        </div>
-                      </div>
+                      {!authChecked ? (
+                        <p className="text-xs text-muted-ink py-4">
+                          Checking patient session...
+                        </p>
+                      ) : !authCustomer ? (
+                        <div className="space-y-4 border border-border-warm bg-cream/60 p-5">
+                          <div>
+                            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-taupe-dark">
+                              Patient Account Required
+                            </p>
+                            <p className="mt-1 text-xs text-muted-ink leading-relaxed">
+                              Please sign in or create a patient account to submit
+                              your reservation. Your selected treatment, date, and
+                              time will be preserved.
+                            </p>
+                          </div>
 
-                      <div>
-                        <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
-                          Email Address
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          value={clientEmail}
-                          onChange={(e) => setClientEmail(e.target.value)}
-                          placeholder="sophia@example.com"
-                          className="w-full border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-taupe focus:outline-none"
-                        />
-                      </div>
+                          <div>
+                            <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
+                              Skin or Hair Concern Notes (Optional)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={notes}
+                              onChange={(e) => setNotes(e.target.value)}
+                              placeholder="Share any sensitivities, upcoming events, or specific goals..."
+                              className="w-full border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-taupe focus:outline-none"
+                            />
+                          </div>
 
-                      <div>
-                        <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
-                          Skin or Hair Concern Notes (Optional)
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={notes}
-                          onChange={(e) => setNotes(e.target.value)}
-                          placeholder="Share any sensitivities, upcoming events, or specific goals..."
-                          className="w-full border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-taupe focus:outline-none"
-                        />
-                      </div>
+                          <div className="flex flex-wrap gap-3 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => redirectToAuthForBooking("/login")}
+                              className="cursor-pointer bg-deep-brown px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-cream hover:bg-taupe-dark transition-colors"
+                            >
+                              Sign In to Book
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => redirectToAuthForBooking("/register")}
+                              className="cursor-pointer border border-deep-brown px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-deep-brown hover:bg-beige transition-colors"
+                            >
+                              Create Patient Account
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
+                                Patient Name
+                              </label>
+                              <input
+                                type="text"
+                                readOnly
+                                value={clientName}
+                                className="w-full border border-border-warm bg-beige/40 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
+                                Phone
+                              </label>
+                              <input
+                                type="tel"
+                                readOnly
+                                value={clientPhone || "Saved in profile"}
+                                className="w-full border border-border-warm bg-beige/40 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
+                              Email Address
+                            </label>
+                            <input
+                              type="email"
+                              readOnly
+                              value={clientEmail}
+                              className="w-full border border-border-warm bg-beige/40 px-3.5 py-2.5 text-sm text-charcoal focus:outline-none"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink mb-1.5">
+                              Skin or Hair Concern Notes (Optional)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={notes}
+                              onChange={(e) => setNotes(e.target.value)}
+                              placeholder="Share any sensitivities, upcoming events, or specific goals..."
+                              className="w-full border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:border-taupe focus:outline-none"
+                            />
+                          </div>
+                        </>
+                      )}
                     </form>
                   )}
                 </>
@@ -534,7 +674,7 @@ export function BookingModal() {
                   >
                     Continue
                   </button>
-                ) : (
+                ) : authCustomer ? (
                   <button
                     type="submit"
                     form="booking-details-form"
@@ -543,6 +683,11 @@ export function BookingModal() {
                   >
                     {submitting ? "Confirming..." : "Confirm Reservation"}
                   </button>
+                ) : (
+                  <Link
+                    href="/account"
+                    className="hidden"
+                  />
                 )}
               </div>
             )}

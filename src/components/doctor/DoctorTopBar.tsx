@@ -21,7 +21,7 @@ export function DoctorTopBar({ user }: { user: AdminSessionPayload }) {
   const handleLogout = async () => {
     setSigningOut(true);
     await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/login");
+    router.push("/doctor/login");
     router.refresh();
   };
 

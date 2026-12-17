@@ -6,9 +6,9 @@ import { DoctorTopBar } from "@/components/doctor/DoctorTopBar";
 
 export default async function DoctorPatientsPage() {
   const session = await getAuthSession();
-  if (!session) redirect("/login");
-  if (session.role !== "DOCTOR" && session.role !== "ADMIN") {
-    redirect("/login");
+  if (!session) redirect("/doctor/login");
+  if (session.role !== "DOCTOR") {
+    redirect(session.role === "CUSTOMER" ? "/account" : "/admin");
   }
 
   const doctorProfile = await prisma.doctorProfile.findUnique({

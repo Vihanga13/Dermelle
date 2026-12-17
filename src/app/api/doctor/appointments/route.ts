@@ -11,7 +11,7 @@ const ALLOWED_DOCTOR_STATUS = new Set<AppointmentStatus>([
 
 export async function GET() {
   try {
-    const session = await requireRole(["DOCTOR", "ADMIN"]);
+    const session = await requireRole(["DOCTOR"]);
 
     const doctorProfile = await prisma.doctorProfile.findUnique({
       where: { userId: session.sub },
@@ -74,7 +74,7 @@ export async function GET() {
 
 export async function PATCH(request: NextRequest) {
   try {
-    const session = await requireRole(["DOCTOR", "ADMIN"]);
+    const session = await requireRole(["DOCTOR"]);
     const body = await request.json();
     const id = typeof body?.id === "string" ? body.id.trim() : "";
     const status = body?.status as AppointmentStatus;

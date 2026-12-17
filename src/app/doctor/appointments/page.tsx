@@ -6,9 +6,9 @@ import { DoctorAppointmentsView } from "@/components/doctor/DoctorAppointmentsVi
 
 export default async function DoctorAppointmentsPage() {
   const session = await getAuthSession();
-  if (!session) redirect("/login");
-  if (session.role !== "DOCTOR" && session.role !== "ADMIN") {
-    redirect("/login");
+  if (!session) redirect("/doctor/login");
+  if (session.role !== "DOCTOR") {
+    redirect(session.role === "CUSTOMER" ? "/account" : "/admin");
   }
 
   return (

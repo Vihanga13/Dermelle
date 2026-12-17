@@ -176,7 +176,13 @@ export function Footer() {
               href="/login"
               className="transition-colors duration-300 hover:text-cream"
             >
-              Patient &amp; Doctor Portal
+              Patient Login
+            </Link>
+            <Link
+              href="/doctor/login"
+              className="transition-colors duration-300 hover:text-cream"
+            >
+              Doctor Portal
             </Link>
             <Link
               href="/admin/login"

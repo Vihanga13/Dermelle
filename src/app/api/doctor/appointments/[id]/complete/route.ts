@@ -10,7 +10,7 @@ interface RouteContext {
 
 export async function POST(request: NextRequest, context: RouteContext) {
   try {
-    const session = await requireRole(["DOCTOR", "ADMIN"]);
+    const session = await requireRole(["DOCTOR"]);
     const { id } = await context.params;
     const body = await request.json();
     const notes =

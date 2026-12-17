@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     if (!user || !user.isActive) {
       return NextResponse.json(
-        { error: "Invalid credentials or inactive account." },
+        { error: "Invalid email or password." },
         { status: 401 }
       );
     }
@@ -39,8 +39,19 @@ export async function POST(request: NextRequest) {
     const valid = await verifyPassword(password, user.passwordHash);
     if (!valid) {
       return NextResponse.json(
-        { error: "Invalid credentials or inactive account." },
+        { error: "Invalid email or password." },
         { status: 401 }
+      );
+    }
+
+    if (user.role !== "CUSTOMER") {
+      const portalHint =
+        user.role === "DOCTOR" ? "/doctor/login" : "/admin/login";
+      return NextResponse.json(
+        {
+          error: `This portal is for patients only. Please sign in at ${portalHint}.`,
+        },
+        { status: 403 }
       );
     }
 
@@ -51,13 +62,6 @@ export async function POST(request: NextRequest) {
       role: user.role,
     });
 
-    const redirectTo =
-      user.role === "DOCTOR"
-        ? "/doctor"
-        : user.role === "CUSTOMER"
-          ? "/account"
-          : "/admin";
-
     return NextResponse.json({
       user: {
         id: user.id,
@@ -65,10 +69,10 @@ export async function POST(request: NextRequest) {
         name: user.name,
         role: user.role,
       },
-      redirectTo,
+      redirectTo: "/account",
     });
   } catch (error) {
-    console.error("Shared login error:", error);
+    console.error("Patient login error:", error);
     return NextResponse.json(
       { error: "Unable to sign in right now." },
       { status: 500 }

@@ -17,6 +17,7 @@ export async function proxy(request: NextRequest) {
   if (
     pathname === "/api/admin/login" ||
     pathname === "/api/admin/logout" ||
+    pathname === "/api/doctor/login" ||
     pathname.startsWith("/api/auth/")
   ) {
     return NextResponse.next();
@@ -37,7 +38,7 @@ export async function proxy(request: NextRequest) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    if (session.role !== "DOCTOR" && session.role !== "ADMIN") {
+    if (session.role !== "DOCTOR") {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
     return NextResponse.next();
@@ -57,7 +58,8 @@ export async function proxy(request: NextRequest) {
   if (
     pathname === "/login" ||
     pathname === "/register" ||
-    pathname === "/admin/login"
+    pathname === "/admin/login" ||
+    pathname === "/doctor/login"
   ) {
     if (session) {
       return NextResponse.redirect(
@@ -82,14 +84,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Doctor portal pages
+  // Doctor portal pages (DOCTOR only)
   if (pathname.startsWith("/doctor")) {
     if (!session) {
-      const loginUrl = new URL("/login", request.url);
+      const loginUrl = new URL("/doctor/login", request.url);
       loginUrl.searchParams.set("from", pathname);
       return NextResponse.redirect(loginUrl);
     }
-    if (session.role !== "DOCTOR" && session.role !== "ADMIN") {
+    if (session.role !== "DOCTOR") {
       return NextResponse.redirect(
         new URL(getDashboardForRole(session.role), request.url)
       );
@@ -97,7 +99,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Customer portal pages
+  // Customer portal pages (CUSTOMER only)
   if (pathname.startsWith("/account")) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
