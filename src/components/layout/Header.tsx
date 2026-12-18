@@ -55,6 +55,7 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [isCustomer, setIsCustomer] = useState(false);
+  const [isDoctor, setIsDoctor] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -63,15 +64,30 @@ export function Header() {
       .then((data) => {
         if (active) {
           setIsCustomer(data?.user?.role === "CUSTOMER");
+          setIsDoctor(data?.user?.role === "DOCTOR");
         }
       })
       .catch(() => {
-        if (active) setIsCustomer(false);
+        if (active) {
+          setIsCustomer(false);
+          setIsDoctor(false);
+        }
       });
     return () => {
       active = false;
     };
   }, [pathname]);
+
+  const signInHref = isCustomer
+    ? "/account"
+    : isDoctor
+      ? "/doctor"
+      : "/sign-in";
+  const signInLabel = isCustomer
+    ? "My Account"
+    : isDoctor
+      ? "Doctor Portal"
+      : "Sign In";
 
   const lastY = useRef(0);
   const { scrollY } = useScroll();
@@ -177,12 +193,12 @@ export function Header() {
           {/* Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             <Link
-              href={isCustomer ? "/account" : "/login"}
-              aria-label={isCustomer ? "My Account" : "Patient Login"}
+              href={signInHref}
+              aria-label={signInLabel}
               className="hidden h-10 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-cream/90 transition-colors duration-300 hover:bg-cream/10 hover:text-cream sm:inline-flex"
             >
               <User className="h-4 w-4" strokeWidth={1.25} />
-              <span>{isCustomer ? "My Account" : "Sign In"}</span>
+              <span>{signInLabel}</span>
             </Link>
 
             <button
@@ -317,21 +333,14 @@ export function Header() {
                 <ArrowRight className="h-4 w-4" strokeWidth={1.25} />
               </button>
 
-              <div className="mt-3 grid grid-cols-2 gap-2.5">
+              <div className="mt-3">
                 <Link
-                  href={isCustomer ? "/account" : "/login"}
+                  href={signInHref}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-full border border-cream/25 py-3 text-xs font-medium uppercase tracking-wider text-cream hover:bg-cream/10"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-cream/25 py-3.5 text-xs font-medium uppercase tracking-wider text-cream hover:bg-cream/10"
                 >
                   <User className="h-3.5 w-3.5" strokeWidth={1.25} />
-                  {isCustomer ? "My Account" : "Patient Login"}
-                </Link>
-                <Link
-                  href="/doctor/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center rounded-full border border-cream/25 py-3 text-xs font-medium uppercase tracking-wider text-sand hover:bg-cream/10"
-                >
-                  Doctor Portal
+                  {signInLabel}
                 </Link>
               </div>
 

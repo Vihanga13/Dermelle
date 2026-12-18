@@ -54,17 +54,24 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Auth pages redirect if already signed in
-  if (
-    pathname === "/login" ||
-    pathname === "/register" ||
-    pathname === "/admin/login" ||
-    pathname === "/doctor/login"
-  ) {
-    if (session) {
-      return NextResponse.redirect(
-        new URL(getDashboardForRole(session.role), request.url)
-      );
+  // Auth pages redirect only if already signed in for that portal
+  if (pathname === "/login" || pathname === "/register") {
+    if (session?.role === "CUSTOMER") {
+      return NextResponse.redirect(new URL("/account", request.url));
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname === "/doctor/login") {
+    if (session?.role === "DOCTOR") {
+      return NextResponse.redirect(new URL("/doctor", request.url));
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname === "/admin/login") {
+    if (session && ADMIN_ROLES.has(session.role)) {
+      return NextResponse.redirect(new URL("/admin", request.url));
     }
     return NextResponse.next();
   }
