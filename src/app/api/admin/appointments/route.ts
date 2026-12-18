@@ -147,10 +147,22 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const treatment = await prisma.treatment.findUnique({
-      where: { id: treatmentId },
-      select: { id: true, durationMinutes: true },
-    });
+    const [treatment, customer] = await Promise.all([
+      prisma.treatment.findUnique({
+        where: { id: treatmentId },
+        select: { id: true, durationMinutes: true },
+      }),
+      prisma.customer.findUnique({
+        where: { id: customerId },
+        select: { id: true },
+      }),
+    ]);
+    if (!customer) {
+      return NextResponse.json(
+        { error: "Customer not found." },
+        { status: 404 }
+      );
+    }
     if (!treatment) {
       return NextResponse.json(
         { error: "Treatment not found." },
@@ -167,6 +179,7 @@ export async function POST(request: NextRequest) {
     }
 
     const created = await prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(904201)`;
       await assertNoOverlappingAppointment(tx, slot.startAt, slot.endAt);
       return tx.appointment.create({
         data: {

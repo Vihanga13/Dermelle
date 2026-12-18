@@ -77,6 +77,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     const updated = await prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(904201)`;
       if (
         (isReschedule ||
           nextStatus === "PENDING" ||

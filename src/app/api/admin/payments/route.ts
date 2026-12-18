@@ -265,6 +265,9 @@ export async function POST(request: NextRequest) {
     const roundedAmount = Math.round(amount * 100) / 100;
 
     const result = await prisma.$transaction(async (tx) => {
+      // Lock the session row to serialize concurrent payments / retries on the same invoice
+      await tx.$queryRaw`SELECT id FROM "TreatmentSession" WHERE id = ${sessionId} FOR UPDATE`;
+
       const treatmentSession = await tx.treatmentSession.findUnique({
         where: { id: sessionId },
         include: {

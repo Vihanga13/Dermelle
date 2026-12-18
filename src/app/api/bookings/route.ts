@@ -82,6 +82,9 @@ export async function POST(request: NextRequest) {
     }
 
     const appointment = await prisma.$transaction(async (tx) => {
+      // Serialize concurrent slot checks to prevent double-booking race conditions
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(904201)`;
+
       // Derive customer identity strictly from verified server-side session
       let customer = await tx.customer.findUnique({
         where: { userId: authSession.sub },
