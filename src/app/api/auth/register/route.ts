@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/admin/password";
 import { createAdminSessionCookie } from "@/lib/admin/session";
+import { logAuthError } from "@/lib/admin/auth-logger";
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,6 +21,10 @@ export async function POST(request: NextRequest) {
         },
         { status: 400 }
       );
+    }
+
+    if (!process.env.AUTH_SECRET && !process.env.JWT_SECRET) {
+      throw new Error("AUTH_SECRET environment variable is not configured.");
     }
 
     const existingUser = await prisma.user.findUnique({
@@ -51,7 +56,10 @@ export async function POST(request: NextRequest) {
         select: { id: true, userId: true },
       });
 
-      if (existingCustomer && !existingCustomer.userId) {
+      if (existingCustomer) {
+        if (existingCustomer.userId) {
+          throw new Error("EMAIL_TAKEN");
+        }
         await tx.customer.update({
           where: { id: existingCustomer.id },
           data: {
@@ -94,7 +102,13 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
-    console.error("Customer registration failed:", error);
+    if (error instanceof Error && error.message === "EMAIL_TAKEN") {
+      return NextResponse.json(
+        { error: "An account with this email already exists." },
+        { status: 409 }
+      );
+    }
+    logAuthError("POST /api/auth/register", error);
     return NextResponse.json(
       { error: "Failed to register account." },
       { status: 500 }

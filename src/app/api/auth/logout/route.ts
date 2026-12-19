@@ -1,15 +1,23 @@
 import { NextResponse } from "next/server";
 import { clearAdminSessionCookie, getAuthSession } from "@/lib/admin/session";
+import { logAuthError } from "@/lib/admin/auth-logger";
 
 export async function POST() {
-  await clearAdminSessionCookie();
-  return NextResponse.json({ ok: true });
+  try {
+    await clearAdminSessionCookie();
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    logAuthError("POST /api/auth/logout", error);
+    return NextResponse.json({ ok: true });
+  }
 }
 
 export async function GET() {
-  const session = await getAuthSession();
-  if (!session) {
-    return NextResponse.json({ user: null }, { status: 401 });
+  try {
+    const session = await getAuthSession();
+    return NextResponse.json({ user: session ?? null }, { status: 200 });
+  } catch (error) {
+    logAuthError("GET /api/auth/logout", error);
+    return NextResponse.json({ user: null }, { status: 200 });
   }
-  return NextResponse.json({ user: session });
 }

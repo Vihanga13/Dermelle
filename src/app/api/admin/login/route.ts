@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyPassword } from "@/lib/admin/password";
 import { createAdminSessionCookie } from "@/lib/admin/session";
+import { logAuthError } from "@/lib/admin/auth-logger";
 
 export async function POST(request: NextRequest) {
   try {
@@ -59,7 +60,7 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("Admin login error:", error);
+    logAuthError("POST /api/admin/login", error);
     return NextResponse.json(
       { error: "Unable to sign in right now. Please try again." },
       { status: 500 }
