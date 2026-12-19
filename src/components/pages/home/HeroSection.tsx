@@ -87,7 +87,7 @@ function Face({
 }) {
   return (
     <div
-      className={`absolute inset-0 overflow-hidden border border-sand/60 bg-beige shadow-[0_24px_50px_-24px_rgba(53,29,18,0.55)] ${
+      className={`absolute inset-0 overflow-hidden border border-sand/60 bg-beige shadow-lg ${
         index % 2 === 0 ? LEAF : LEAF_MIRROR
       }`}
       style={{
@@ -108,7 +108,7 @@ function Face({
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-deep-brown/55 via-transparent to-transparent"
       />
-      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-cream/30 bg-deep-brown/70 px-3 py-1 text-[11px] tracking-wide text-cream backdrop-blur-md sm:text-xs">
+      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-cream/30 bg-deep-brown/90 px-3 py-1 text-[11px] tracking-wide text-cream sm:text-xs">
         {label}
       </span>
     </div>
@@ -210,6 +210,9 @@ export function HeroSection() {
 
   const dragging = useRef(false);
   const lastX = useRef(0);
+  const lastTime = useRef(0);
+  const velocity = useRef(0);
+  const inertiaAnim = useRef<ReturnType<typeof animate> | null>(null);
 
   useAnimationFrame((_, delta) => {
     if (reduce || dragging.current) return;
@@ -217,18 +220,34 @@ export function HeroSection() {
   });
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    inertiaAnim.current?.stop();
     dragging.current = true;
     lastX.current = e.clientX;
+    lastTime.current = performance.now();
+    velocity.current = 0;
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging.current) return;
+    const now = performance.now();
     const dx = e.clientX - lastX.current;
+    const dt = Math.max(1, now - lastTime.current);
     lastX.current = e.clientX;
-    manual.set(manual.get() + dx * 0.3);
+    lastTime.current = now;
+    const deltaDeg = dx * 0.55;
+    velocity.current = (deltaDeg / dt) * 16; // degrees per ~16ms frame
+    manual.set(manual.get() + deltaDeg);
   };
   const endDrag = () => {
+    if (!dragging.current) return;
     dragging.current = false;
+    const v = velocity.current;
+    if (!reduce && Math.abs(v) > 0.25) {
+      inertiaAnim.current = animate(manual, manual.get() + v * 12, {
+        duration: 0.75,
+        ease: [0.22, 1, 0.36, 1],
+      });
+    }
   };
 
   const n = CARDS.length;
@@ -290,6 +309,7 @@ export function HeroSection() {
             className="absolute inset-0"
             style={{
               transformStyle: "preserve-3d",
+              willChange: "transform",
               rotateX: -7,
               rotateY,
             }}

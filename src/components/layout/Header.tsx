@@ -88,14 +88,8 @@ export function Header() {
       ? "Doctor Portal"
       : "Sign In";
 
-  const lastY = useRef(0);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => {
-    const diff = y - lastY.current;
-    if (y < 80) setHidden(false);
-    else if (diff > 6) setHidden(true);
-    else if (diff < -6) setHidden(false);
-    lastY.current = y;
     setScrolled(y > 24);
   });
 
@@ -127,10 +121,7 @@ export function Header() {
   return (
     <>
       <header className="pointer-events-none sticky top-0 z-40 flex justify-center px-4 pb-2 pt-4 sm:px-6">
-        <motion.div
-          animate={{ y: hidden ? "-140%" : 0, opacity: hidden ? 0 : 1 }}
-          transition={{ duration: 0.5, ease: LUXURY_EASE }}
-          onFocusCapture={() => setHidden(false)}
+        <div
           className={`pointer-events-auto grid w-full max-w-[1180px] grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full border border-cream/15 py-1.5 pl-5 pr-2.5 backdrop-blur-xl transition-[background-color,box-shadow] duration-500 ${
             scrolled
               ? "bg-deep-brown/95 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.55)]"
@@ -236,7 +227,7 @@ export function Header() {
               <Menu className="h-5 w-5" strokeWidth={1.25} />
             </button>
           </div>
-        </motion.div>
+        </div>
       </header>
 
       {/* Mobile full-screen menu */}
