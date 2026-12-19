@@ -102,12 +102,13 @@ export function HairAndSkinRejuvenationSection() {
   });
 
   /* Parallax for photos inside frames and for the big numeral */
-  const imgX = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
+  const imgX = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
   const numeralY = useTransform(scrollYProgress, [0, 1], ["0%", "-22%"]);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     if (total === 0) return;
-    setActive(Math.min(total - 1, Math.floor(v * (total + 0.4))));
+    const next = Math.min(total - 1, Math.floor(v * (total + 0.4)));
+    setActive((prev) => (prev === next ? prev : next));
   });
 
   return (
@@ -180,7 +181,7 @@ export function HairAndSkinRejuvenationSection() {
         {/* Scroll-linked track */}
         <motion.div
           ref={trackRef}
-          style={{ x: trackX }}
+          style={{ x: trackX, willChange: "transform" }}
           className="relative flex w-max items-center gap-6 px-6 lg:gap-10 lg:px-10"
         >
           {hairTreatments.map((t, idx) => (
@@ -194,7 +195,7 @@ export function HairAndSkinRejuvenationSection() {
               <div className={`relative h-full w-full overflow-hidden ${SHAPE.frame} border border-taupe/30 bg-espresso transition-colors duration-500 group-hover:border-sand/60 group-focus-within:border-sand/60`}>
                 {/* Photo that drifts inside its frame */}
                 <motion.div
-                  style={{ x: imgX, scale: 1.25 }}
+                  style={{ x: imgX, scale: 1.12, willChange: "transform" }}
                   className="absolute inset-0"
                 >
                   <Image
@@ -202,7 +203,7 @@ export function HairAndSkinRejuvenationSection() {
                     alt={t.title}
                     fill
                     sizes="(max-width: 640px) 78vw, 400px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </motion.div>
 
@@ -215,7 +216,7 @@ export function HairAndSkinRejuvenationSection() {
                 {/* Index numeral at the crown of the arch */}
                 <span
                   aria-hidden="true"
-                  className={`absolute ${SHAPE.numeral} rounded-full bg-deep-brown/60 px-3.5 py-0.5 font-serif font-light italic text-cream backdrop-blur-sm`}
+                  className={`absolute ${SHAPE.numeral} rounded-full bg-deep-brown/85 px-3.5 py-0.5 font-serif font-light italic text-cream`}
                 >
                   {pad(idx + 1)}
                 </span>
@@ -223,7 +224,7 @@ export function HairAndSkinRejuvenationSection() {
                 {/* Content */}
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                   <div className="mb-3 flex items-center justify-between gap-4">
-                    <span className="rounded-full border border-cream/20 bg-deep-brown/50 px-3.5 py-1 text-xs tracking-wide text-sand backdrop-blur-sm">
+                    <span className="rounded-full border border-cream/20 bg-deep-brown/85 px-3.5 py-1 text-xs tracking-wide text-sand">
                       {t.duration}
                     </span>
                     <span className="font-serif text-lg text-beige">
