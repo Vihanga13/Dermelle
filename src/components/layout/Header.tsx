@@ -33,13 +33,12 @@ import { InstagramIcon, FacebookIcon } from "@/components/ui/SocialIcons";
  *  - the logo file and its proportions are untouched
  */
 
-// Routes follow the brief: /, /services, /about, /shop, /contact.
-// If your project uses different folders, change only the hrefs.
+// Routes: /, /treatments, /clinic, /store, /contact.
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Treatments", href: "/services" },
-  { label: "Our Clinic", href: "/about" },
-  { label: "Shop", href: "/shop" },
+  { label: "Treatments", href: "/treatments" },
+  { label: "Our Clinic", href: "/clinic" },
+  { label: "Shop", href: "/store" },
   { label: "Contact", href: "/contact" },
 ];
 

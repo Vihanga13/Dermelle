@@ -350,7 +350,7 @@ export function HeroSection() {
           </button>
 
           <Link
-            href="/services"
+            href="/treatments"
             className="inline-flex items-center justify-center rounded-full border border-taupe px-8 py-4 text-sm font-medium tracking-wide text-charcoal transition-colors duration-300 hover:bg-cream"
           >
             Explore treatments
